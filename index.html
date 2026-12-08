@@ -164,6 +164,7 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
 .repo:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* competências */
+.grupo-curso{margin:var(--e-4) 0 var(--e-2);font:var(--t-1) var(--fonte-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-3)}
 .grade-comp{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:var(--e-6)}
 .grade-comp .carta:last-child:nth-child(odd){grid-column:1/-1}
 .comp h3{margin:0 0 4px;font-size:var(--t-4)}
@@ -174,7 +175,9 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
 .chips span:hover{border-color:var(--led);color:var(--led);transform:translateY(-2px)}
 
 /* formação e contato */
-.duas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:var(--e-6)}
+.duas{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:var(--e-6)}
+.duas>.carta:nth-child(2){grid-column:1/-1;order:3}
+.duas .grupo-curso{margin:var(--e-4) 0 var(--e-2);color:var(--texto-3)}
 .duas h3{margin:0 0 6px;font-size:var(--t-4)}
 .duas p{margin:0;color:var(--texto-2);font-size:var(--t-2)}
 .duas time{display:block;margin-bottom:10px;font:var(--t-1) var(--fonte-mono);color:var(--led)}
@@ -417,7 +420,7 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
     <h2 data-palavras>Formação e <em>cursos</em></h2>
     <div class="duas">
       <div class="carta rv" data-tilt><time>2023 – 2026</time><h3>Bacharelado em Sistemas de Informação</h3><p>Univale, Governador Valadares, MG. TCC em grupo: inteligência artificial como suporte à tomada de decisão gerencial em pequenas empresas.</p></div>
-      <div class="carta rv" data-tilt style="--d:100ms"><time>Fundação Bradesco</time><h3>Cursos complementares</h3><div class="chips" style="margin-top:var(--e-3)"><span>Python Básico · 18 h</span><span>Fundamentos de IA no Azure (AI-900) · 16 h</span><span>Administrando Banco de Dados · 15 h</span><span>Comunicação Empresarial · 12 h</span><span>Contabilidade Empresarial · 10 h</span><span>Organização Pessoal · 10 h</span><span>Fundamentos de TI: Hardware e Software · 7 h</span><span>Comunicação e Mobilização com IA · 2 h</span><span>Site Simples com HTML, CSS e JavaScript</span><span>Scratch e Computação Física</span><span>Empreendedorismo e Inovação</span></div></div>
+      <div class="carta rv" data-tilt style="--d:100ms"><time>Fundação Bradesco</time><h3>Cursos complementares</h3><div style="margin-top:var(--e-3)"><p class="grupo-curso">Tecnologia e dados</p><div class="chips"><span>Python Básico · 18 h</span><span>AI-900 Fundamentos de IA no Azure · 16 h</span><span>Soluções de IA no GitHub · 15 h</span><span>Administrando Banco de Dados · 15 h</span><span>Fundamentos de TI: Hardware e Software · 7 h</span><span>Introdução à Análise de Dados com Power BI · 5 h</span><span>Cultura Digital · 6 h</span><span>Introdução ao Scratch · 6 h</span><span>Site Simples com HTML, CSS e JavaScript</span></div><p class="grupo-curso">Inteligência artificial</p><div class="chips"><span>IA para Pequenas e Médias Empresas · 4 h</span><span>Dados Bem Estruturados na IA · 2 h</span><span>Ética na Era da IA · 2 h</span><span>Comunicação e Mobilização com IA · 2 h</span></div><p class="grupo-curso">Gestão</p><div class="chips"><span>Introdução à Administração · 12 h</span><span>Contabilidade Empresarial · 10 h</span><span>Análise de Balanços · 10 h</span><span>Desenvolvimento Profissional · 8 h</span><span>Aprendizagem Criativa · 6 h</span><span>Empreendedorismo e Inovação</span></div></div></div>
       <div class="carta rv" data-tilt style="--d:200ms"><time>idiomas e habilitação</time><h3>Português e inglês</h3><p>Português nativo. Inglês intermediário, com leitura e escrita técnica.</p><h3 style="margin-top:var(--e-4)">CNH categorias A e B</h3><p>Habilitação para moto e carro.</p></div>
     </div>
   </div>
@@ -497,7 +500,7 @@ const io=new IntersectionObserver((es)=>{
     io.unobserve(e.target);
   });
 },{threshold:.18,rootMargin:'0px 0px -6% 0px'});
-$$('main .carta li,main .chips span,main .tags span,main .cargo,main .onde,main .proj .topo,main .proj h3,main .proj p,main .repo,main .comp h3,main .comp small,main .duas h3,main .duas p,main .duas time,main .num b,main .num span,main .canal,main .acoes,main .rodape').forEach(el=>el.classList.add('rv'));
+$$('main .carta li,main .grupo-curso,main .chips span,main .tags span,main .cargo,main .onde,main .proj .topo,main .proj h3,main .proj p,main .repo,main .comp h3,main .comp small,main .duas h3,main .duas p,main .duas time,main .num b,main .num span,main .canal,main .acoes,main .rodape').forEach(el=>el.classList.add('rv'));
 const cont=new Map();
 $$('main .rv').forEach(el=>{if(el.style.getPropertyValue('--d'))return;const k=cont.get(el.parentNode)||0;cont.set(el.parentNode,k+1);el.style.setProperty('--d',Math.min(k*70,420)+'ms')});
 $$('.rv,[data-palavras]').forEach(el=>io.observe(el));
