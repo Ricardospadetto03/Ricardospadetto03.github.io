@@ -535,15 +535,11 @@ if(!toque&&!reduzido){
 
 /* ---------- trilho, barra e links ---------- */
 const secs=$$('main .sec'),pontos=$$('.trilho a'),links=$$('.nav ul a');
-const so=new IntersectionObserver(es=>{
-  es.forEach(e=>{
-    if(!e.isIntersecting)return;
-    const id=e.target.id;
-    pontos.forEach(p=>p.classList.toggle('ativo',p.getAttribute('href')==='#'+id));
-    links.forEach(p=>p.classList.toggle('ativo',p.getAttribute('href')==='#'+id));
-  });
-},{threshold:.5});
-secs.forEach(s=>so.observe(s));
+let ativoId='',tkA=0;
+function marcarAtivo(){tkA=0;const y=innerHeight*.4;let id='';secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)id=s.id});if(!id||id===ativoId)return;ativoId=id;
+  pontos.forEach(p=>p.classList.toggle('ativo',p.getAttribute('href')==='#'+id));
+  links.forEach(p=>p.classList.toggle('ativo',p.getAttribute('href')==='#'+id))}
+addEventListener('scroll',()=>{if(!tkA)tkA=requestAnimationFrame(marcarAtivo)},{passive:true});addEventListener('resize',marcarAtivo);marcarAtivo();
 
 /* ---------- abertura (boot) ---------- */
 const boot=$('#boot'),bootTxt=$('#bootTxt');
