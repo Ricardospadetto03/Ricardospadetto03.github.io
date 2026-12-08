@@ -195,6 +195,35 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
   .sec{padding-top:96px;padding-bottom:72px}
   .sec.fim-de-linha{justify-content:flex-start}
 }
+
+/* celular: leitura, cartas compactas e rede visível */
+.mais{display:none}
+@media (max-width:900px){
+  .nav{padding:10px 16px;background:rgba(7,10,9,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+  .nav .btn{min-height:38px;padding:0 14px}
+  h1{font-size:clamp(2.1rem,10.5vw,2.8rem);margin-bottom:var(--e-3)}
+  h2{font-size:clamp(1.7rem,8vw,2.2rem);margin-bottom:var(--e-4)}
+  .sec{min-height:auto;padding:84px 16px 36px}
+  #inicio{min-height:100svh;align-items:flex-start;padding-top:88px}
+  #inicio .estado{margin-bottom:var(--e-4)}
+  #inicio .sub{font-size:1.05rem;margin:0 0 var(--e-3);line-height:1.4}
+  #inicio .lead{font-size:.95rem;line-height:1.55;margin-bottom:var(--e-4)}
+  #inicio .so-desk,#inicio .dica{display:none}
+  #inicio .acoes .btn{min-height:44px;padding:0 18px}
+  .lead{font-size:1rem;line-height:1.6}
+  .sec:not(#inicio) .col{padding:18px;border-radius:var(--raio);background:rgba(7,10,9,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--linha)}
+  .carta{padding:18px}
+  .carta li,.carta p{font-size:.94rem;line-height:1.55}
+  .carta h3{font-size:1.1rem;line-height:1.25}
+  .num{padding:14px}
+  .num span{font-size:.85rem}
+  .repo{font-size:.78rem;word-break:break-all;line-height:1.4;align-items:flex-start}
+  .grade-proj,.grade-comp,.duas,.linha-tempo{gap:14px}
+  .chips span,.tags span{font-size:.82rem}
+  .mais{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:var(--e-2);padding:0 4px;background:none;border:0;color:var(--led);font:var(--t-2) var(--fonte-mono);cursor:pointer}
+  .carta ul.recolhida li:nth-child(n+4){display:none}
+  .rede-dica{top:calc(100svh - 76px);font-size:.78rem;padding:8px 14px}
+}
 @media (hover:none){.luz-cursor{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -244,7 +273,7 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
     <div class="estado rv"><i></i>Disponível · Governador Valadares, MG</div>
     <h1 data-palavras>Ricardo <em>Mendes</em> Lima</h1>
     <p class="sub rv" style="--d:500ms">Tecnologia da Informação: sistemas, dados e suporte.</p>
-    <p class="lead rv" style="--d:650ms">Bacharel em Sistemas de Informação pela Univale, com 222 horas de estágio de TI em uma empresa de terceirização de serviços. No estágio e em projetos, trabalhei com suporte a usuários, sistemas, dados e automação. Estou aberto a oportunidades na área de TI, em desenvolvimento, suporte, infraestrutura ou dados, e a programas de trainee.</p>
+    <p class="lead rv" style="--d:650ms">Bacharel em Sistemas de Informação pela Univale, com 222 horas de estágio de TI em uma empresa de terceirização de serviços. No estágio e em projetos, trabalhei com suporte a usuários, sistemas, dados e automação.<span class="so-desk"> Estou aberto a oportunidades na área de TI, em desenvolvimento, suporte, infraestrutura ou dados, e a programas de trainee.</span></p>
     <div class="acoes rv" style="--d:800ms">
       <a class="btn led" href="#contato" data-mag>Entre em contato</a>
       <a class="btn" href="#projetos" data-mag>Ver projetos</a>
@@ -413,6 +442,9 @@ const reduzido=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toque=matchMedia('(hover: none)').matches;
 const leve=innerWidth<900||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
 
+
+/* celular: listas longas recolhidas */
+if(matchMedia('(max-width:900px)').matches){$$('main .carta ul').forEach(ul=>{if(ul.children.length>3){ul.classList.add('recolhida');const b=document.createElement('button');b.type='button';b.className='mais';b.textContent='ver mais ('+(ul.children.length-3)+')';b.addEventListener('click',()=>{const a=ul.classList.toggle('recolhida');b.textContent=a?'ver mais ('+(ul.children.length-3)+')':'ver menos'});ul.after(b)}})}
 /* ---------- rede que forma SI ---------- */
 let formarSI=false;
 const redeBtn=$('#redeBtn'),redeDica=$('#redeDica');
