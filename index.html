@@ -165,6 +165,7 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
 
 /* competências */
 .grade-comp{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:var(--e-6)}
+.grade-comp .carta:last-child:nth-child(odd){grid-column:1/-1}
 .comp h3{margin:0 0 4px;font-size:var(--t-4)}
 .comp small{display:block;margin-bottom:var(--e-4);font:var(--t-1) var(--fonte-mono);color:var(--ambar)}
 .sub-rotulo{display:block;margin:var(--e-5) 0 var(--e-3);font:var(--t-1) var(--fonte-mono);color:var(--texto-3)}
@@ -391,16 +392,20 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
         <div class="chips"><span>JavaScript</span><span>Node.js</span><span>Express</span><span>APIs REST</span><span>Electron</span><span>HTML e CSS</span><span>Git e GitHub</span></div>
       </div>
       <div class="carta comp rv" data-tilt style="--d:100ms">
-        <h3>Dados e ERP</h3><small>no dia a dia do estágio</small>
-        <div class="chips"><span>SQL</span><span>SQLite</span><span>MySQL</span><span>Supabase</span><span>Firebase Firestore</span><span>GestãoClick</span><span>Auditoria e limpeza de dados</span><span>Power BI</span></div>
-      </div>
-      <div class="carta comp rv" data-tilt>
         <h3>IA e automação</h3><small>do estágio e de projetos</small>
         <div class="chips"><span>Agentes de IA</span><span>Bots de WhatsApp</span><span>Automação de planilhas</span><span>Fluxos de arquivos</span></div>
       </div>
+      <div class="carta comp rv" data-tilt>
+        <h3>Análise de dados</h3><small>do estágio e da graduação</small>
+        <div class="chips"><span>Power BI</span><span>SQL</span><span>Auditoria e limpeza de dados</span><span>Conferência de valores</span><span>Dashboards</span><span>Relatórios de divergências</span></div>
+      </div>
       <div class="carta comp rv" data-tilt style="--d:100ms">
-        <h3>Redes (noções)</h3><small>noções básicas</small>
-        <div class="chips"><span>IPv4 e máscara</span><span>Gateway</span><span>DHCP</span><span>DNS</span><span>TCP/UDP</span><span>ping</span><span>ipconfig</span></div>
+        <h3>Bancos de dados e ERP</h3><small>no dia a dia do estágio</small>
+        <div class="chips"><span>SQLite</span><span>MySQL</span><span>Supabase</span><span>Firebase Firestore</span><span>GestãoClick</span></div>
+      </div>
+      <div class="carta comp rv" data-tilt>
+        <h3>Infraestrutura e suporte</h3><small>atendimento e noções básicas</small>
+        <div class="chips"><span>Atendimento a usuários</span><span>IPv4 e máscara</span><span>Gateway</span><span>DHCP</span><span>DNS</span><span>TCP/UDP</span><span>ping</span><span>ipconfig</span><span>Hardware</span></div>
       </div>
     </div>
   </div>
