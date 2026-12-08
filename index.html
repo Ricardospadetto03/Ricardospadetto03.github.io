@@ -3,494 +3,823 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ricardo Mendes Lima · Desenvolvedor Júnior</title>
-<meta name="description" content="Portfólio profissional de Ricardo Mendes Lima, desenvolvedor júnior e estagiário de TI em Governador Valadares – MG. JavaScript, Node.js, SQLite, APIs REST e implantação de agentes de IA.">
-<meta property="og:title" content="Ricardo Mendes Lima · Desenvolvedor Júnior">
-<meta property="og:description" content="Desenvolvedor júnior e estagiário de TI. Sistema em produção para cliente real, bot de agendamento no WhatsApp em implantação, implantação de agente de IA e projetos em JavaScript, Node.js e SQLite.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ricardospadetto03.github.io/">
-<meta name="theme-color" content="#0b2545">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230b2545'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='%23fff'%3ERML%3C/text%3E%3C/svg%3E">
+<title>Ricardo Mendes Lima · Tecnologia da Informação</title>
+<meta name="claude:search" content="Portfólio pessoal em uma página com cena 3D que acompanha a rolagem: um corredor de racks com LEDs piscando e uma rede de nós. Mostra resumo, experiência, projetos, competências, formação e contato de um profissional de TI. Visual escuro grafite com luzes verdes e âmbar. Parecido com um site cinematográfico de rolagem.">
+<meta name="description" content="Portfólio de Ricardo Mendes Lima, bacharel em Sistemas de Informação em Governador Valadares – MG. Estágio de TI, sistemas em produção, dados e suporte a usuários.">
+<meta name="theme-color" content="#070a09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --bg-soft:#f5f7fa; --line:#e3e8ef; --line-strong:#cfd7e2;
-  --text:#14213d; --body:#3b4658; --muted:#6b7686;
-  --navy:#0b2545; --blue:#1f5fbf; --blue-soft:#eaf1fb;
-  --bs-body-font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --bs-body-color:var(--body); --bs-body-bg:var(--bg); --bs-body-line-height:1.65;
-  --bs-link-color-rgb:31,95,191; --bs-link-hover-color-rgb:11,37,69;
-  --bs-border-color:var(--line);
+  --fonte-titulo:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fonte-texto:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fonte-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+
+  --fundo:#070a09; --superficie:rgba(11,17,15,.66); --superficie-2:rgba(17,26,23,.8);
+  --linha:#1d2c27; --linha-forte:#2c433b;
+  --texto:#e9f2ef; --texto-2:#9db3ab; --texto-3:#6f8780;
+  --led:#3dffa3; --led-escuro:#0f3a28; --ambar:#ffb020; --frio:#5cc8ff;
+  --sobre-led:#04140d;
+
+  --t-1:.75rem; --t-2:.875rem; --t-3:1rem; --t-4:1.125rem; --t-5:1.375rem; --t-6:1.9rem; --t-hero:clamp(2.6rem,7.2vw,5.6rem);
+  --e-1:4px; --e-2:8px; --e-3:12px; --e-4:16px; --e-5:24px; --e-6:32px; --e-7:48px; --e-8:72px;
+  --raio:14px; --raio-p:999px;
+  --rapido:160ms; --medio:320ms; --lento:900ms;
+  --curva:cubic-bezier(.2,.8,.2,1);
 }
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--bg);color:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{text-decoration:none}
-a:hover{text-decoration:underline}
-@media (min-width:1200px){.container{max-width:1140px}}
-h1,h2,h3{color:var(--text);line-height:1.25;letter-spacing:-.01em}
-p{margin-bottom:0}
-svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--fonte-texto);font-size:var(--t-3);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--led);outline-offset:3px;border-radius:6px}
+::selection{background:var(--led);color:var(--sobre-led)}
 
-/* NAV */
-.site-nav{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);min-height:68px}
-.site-nav .navbar-brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:600;font-size:16px}
-.site-nav .navbar-brand:hover{text-decoration:none}
-.mono{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:.5px}
-.site-nav .nav-link{color:var(--body);font-weight:500;font-size:14.5px}
-.site-nav .nav-link:hover,.site-nav .nav-link:focus{color:var(--navy);text-decoration:none}
-.site-nav .cv{padding:7px 16px !important;border:1px solid var(--navy);border-radius:8px;color:var(--navy);font-weight:600}
-.site-nav .cv:hover{background:var(--navy);color:#fff}
-.site-nav .navbar-toggler{border:1px solid var(--line-strong);color:var(--text);border-radius:8px;padding:6px 12px;font:500 14px Inter,sans-serif}
-.site-nav .navbar-toggler:focus{box-shadow:0 0 0 3px var(--blue-soft)}
-@media (max-width:991.98px){
-  .site-nav .navbar-collapse{padding:4px 0 14px}
-  .site-nav .nav-link{padding:12px 0;border-bottom:1px solid var(--line)}
-  .site-nav .cv{display:block;text-align:center;margin-top:12px}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.sem-webgl #stage{display:none}
+.sem-webgl body,.sem-webgl{background:radial-gradient(900px 500px at 70% 20%,#10261d,transparent),linear-gradient(#070a09,#0a1311)}
+.vinheta{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(4,7,6,.78) 100%),
+  linear-gradient(rgba(7,10,9,.28),rgba(7,10,9,.28)),linear-gradient(90deg,rgba(7,10,9,.72),rgba(7,10,9,.15) 55%,transparent)}
+.grao{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grao 1.2s steps(6) infinite}
+@keyframes grao{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(3%,3%)}}
+.luz-cursor{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;z-index:2;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(61,255,163,.10),transparent 62%);opacity:0;transition:opacity var(--medio);mix-blend-mode:screen;will-change:transform}
+.luz-cursor.on{opacity:1}
+
+/* abertura */
+#boot{position:fixed;inset:0;z-index:50;background:#050807;display:grid;place-items:center;transition:opacity .9s var(--curva),visibility .9s}
+#boot.fim{opacity:0;visibility:hidden}
+#boot pre{margin:0;font:var(--t-2)/1.9 var(--fonte-mono);color:var(--texto-2);min-width:min(86vw,420px)}
+#boot b{color:var(--led);font-weight:500}
+#boot .cur{display:inline-block;width:.6em;height:1em;background:var(--led);vertical-align:-2px;animation:pisca .8s steps(2) infinite}
+@keyframes pisca{50%{opacity:0}}
+
+/* navegação */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:var(--e-4);padding:var(--e-4) clamp(16px,4vw,48px);background:linear-gradient(rgba(7,10,9,.85),transparent)}
+.marca{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em}
+.marca i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--linha-forte);font:500 12px var(--fonte-mono);color:var(--led);font-style:normal;background:var(--superficie)}
+.nav ul{display:flex;gap:var(--e-5);list-style:none;margin:0;padding:0;font-size:var(--t-2);color:var(--texto-2)}
+.nav ul a{padding:8px 2px;position:relative;transition:color var(--rapido)}
+.nav ul a:hover,.nav ul a.ativo{color:var(--texto)}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--led);transition:right var(--medio) var(--curva)}
+.nav ul a:hover::after,.nav ul a.ativo::after{right:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:var(--raio-p);border:1px solid var(--linha-forte);font-weight:600;font-size:var(--t-2);color:var(--texto);background:var(--superficie);backdrop-filter:blur(8px);transition:border-color var(--rapido),background var(--rapido),transform var(--rapido) var(--curva),box-shadow var(--medio);will-change:transform}
+.btn:hover{border-color:var(--led);box-shadow:0 0 0 4px rgba(61,255,163,.08),0 10px 30px rgba(61,255,163,.12)}
+.btn.led{background:var(--led);border-color:var(--led);color:var(--sobre-led)}
+.btn.led:hover{background:#6dffbc}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .btn{min-height:40px;padding:0 16px}
+
+/* trilho e leitura */
+.trilho{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:14px}
+.trilho a{position:relative;display:block;width:12px;height:12px;border-radius:50%;border:1px solid var(--texto-3);transition:all var(--medio) var(--curva)}
+.trilho a::before{content:attr(data-r);position:absolute;right:22px;top:50%;transform:translateY(-50%);font:var(--t-1) var(--fonte-mono);color:var(--texto-2);opacity:0;white-space:nowrap;transition:opacity var(--rapido)}
+.trilho a:hover::before{opacity:1}
+.trilho a.ativo{background:var(--led);border-color:var(--led);box-shadow:0 0 14px var(--led)}
+.leitura{display:none;position:fixed;left:clamp(16px,4vw,48px);bottom:var(--e-5);z-index:15;font:var(--t-1)/1.7 var(--fonte-mono);color:var(--texto-3);pointer-events:none}
+.leitura b{color:var(--led);font-weight:500}
+.barra{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--led),var(--frio));z-index:30}
+
+/* seções */
+main{position:relative;z-index:5}
+.sec{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(88px,14vh,140px) clamp(18px,6vw,96px)}
+.sec.fim-de-linha{justify-content:flex-end}
+.col{width:min(100%,640px)}
+.larga{width:min(100%,1180px);margin:0 auto}
+.etiqueta{display:inline-flex;align-items:center;gap:10px;font:var(--t-1) var(--fonte-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--led);margin-bottom:var(--e-4)}
+.etiqueta::before{content:"";width:28px;height:1px;background:var(--led)}
+.estado{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--linha-forte);border-radius:var(--raio-p);font:var(--t-1) var(--fonte-mono);color:var(--texto-2);background:var(--superficie);backdrop-filter:blur(8px);margin-bottom:var(--e-5)}
+.estado i{width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led);animation:pulso 2s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.35}}
+h1,h2{font-family:var(--fonte-titulo);font-weight:700;line-height:1.04;letter-spacing:-.025em;margin:0 0 var(--e-5)}
+h1{font-size:clamp(2.4rem,6vw,5rem)}
+h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+h1 em,h2 em{font-style:normal;color:var(--led)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;transform:translateY(-118%);transition:transform 1s var(--curva)}
+.pronto .in .w>span,.pronto .w.in>span{transform:none}
+.sub{font-size:clamp(1.1rem,2.2vw,1.5rem);color:var(--texto-2);margin:0 0 var(--e-5);font-weight:400}
+.lead{font-size:var(--t-4);color:var(--texto-2);max-width:56ch;margin:0 0 var(--e-6)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.rv{opacity:0;transform:translateY(-34px);filter:blur(5px);transition:opacity .8s var(--curva),transform 1s cubic-bezier(.2,.9,.3,1.12),filter .8s var(--curva);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv.feito{transition:none}
+.carta.rv.in:not(.feito){transition:opacity .8s var(--curva) var(--d,0ms),transform 1s cubic-bezier(.2,.9,.3,1.12) var(--d,0ms),filter .8s var(--curva) var(--d,0ms),border-color var(--medio),box-shadow var(--medio)}
+.carta.rv:not(.in){transition:none}
+.carta.rv.feito{transition:transform .35s var(--curva),border-color var(--medio),box-shadow var(--medio)}
+.dica{display:flex;align-items:center;gap:10px;margin-top:var(--e-6);font:var(--t-1) var(--fonte-mono);color:var(--texto-3)}
+.dica i{width:22px;height:34px;border:1px solid var(--texto-3);border-radius:12px;position:relative}
+.dica i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--led);animation:rola 1.6s var(--curva) infinite}
+@keyframes rola{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+
+/* rede interativa do início */
+#inicio{position:relative}
+.rede-alvo{position:absolute;inset:0;z-index:0;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rede-alvo:focus-visible{outline-offset:-6px}
+#inicio .col{position:relative;z-index:1;pointer-events:none}
+#inicio .col a,#inicio .col .btn{pointer-events:auto}
+.rede-dica{position:absolute;z-index:1;left:68%;transform:translateX(-50%);top:77vh;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;padding:10px 20px;border:1px solid var(--linha-forte);border-radius:var(--raio-p);background:var(--superficie);backdrop-filter:blur(8px);font:var(--t-1) var(--fonte-mono);color:var(--led);pointer-events:none;transition:opacity var(--medio)}
+.rede-dica i{width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led);animation:pulso 1.6s ease-in-out infinite}
+@media (max-width:900px){.rede-dica{left:18px;right:18px;transform:none;top:calc(100svh - 84px)}}
+.rede-dica small{display:block;margin-top:2px;color:var(--texto-2);font-size:var(--t-1)}
+.rede-dica span{display:block}
+
+/* cartas com cursor */
+.carta{position:relative;background:var(--superficie);border:1px solid var(--linha);border-radius:var(--raio);padding:var(--e-6);backdrop-filter:blur(12px);transform-style:preserve-3d;transition:transform .35s var(--curva),border-color var(--medio),box-shadow var(--medio);will-change:transform;overflow:hidden}
+.carta::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(61,255,163,.16),transparent 55%);opacity:0;transition:opacity var(--medio)}
+.carta::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:1px;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),var(--led),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity var(--medio)}
+.carta:hover{border-color:var(--linha-forte);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.carta:hover::before,.carta:hover::after{opacity:1}
+.carta>*{position:relative}
+
+/* sobre */
+.numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:var(--e-6)}
+.num{padding:var(--e-5)}
+.num b{display:block;font:600 clamp(1.8rem,3.4vw,2.6rem)/1 var(--fonte-titulo);color:var(--led);letter-spacing:-.02em}
+.num span{display:block;margin-top:8px;font-size:var(--t-2);color:var(--texto-2);line-height:1.45}
+
+/* experiência */
+.linha-tempo{display:grid;gap:16px;width:min(100%,720px)}
+.cargo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline;margin-bottom:6px}
+.cargo h3{margin:0;font-size:var(--t-5);letter-spacing:-.01em}
+.cargo time{font:var(--t-1) var(--fonte-mono);color:var(--led)}
+.onde{color:var(--texto-2);font-size:var(--t-2);margin:0 0 var(--e-4)}
+.carta ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.carta li{position:relative;padding-left:20px;color:var(--texto-2);font-size:var(--t-2);line-height:1.6}
+.carta li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--led)}
+
+/* projetos */
+.grade-proj{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:var(--e-6)}
+.proj{display:flex;flex-direction:column;gap:12px;min-height:280px}
+.proj .topo{display:flex;justify-content:space-between;align-items:center;gap:12px;font:var(--t-1) var(--fonte-mono);color:var(--texto-3)}
+.selo{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:var(--raio-p);border:1px solid var(--linha-forte);color:var(--led)}
+.selo.ambar{color:var(--ambar)}
+.selo i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.proj h3{margin:0;font-size:var(--t-5);letter-spacing:-.01em;line-height:1.25}
+.proj p{margin:0;color:var(--texto-2);font-size:var(--t-2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font:var(--t-1) var(--fonte-mono);padding:3px 9px;border-radius:6px;background:rgba(61,255,163,.07);color:#aef0d3;border:1px solid rgba(61,255,163,.14)}
+.proj .papel{font:var(--t-1) var(--fonte-mono);color:var(--led)}
+.repo{font:var(--t-2) var(--fonte-mono);color:var(--led);display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.repo:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* competências */
+.grade-comp{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:var(--e-6)}
+.comp h3{margin:0 0 4px;font-size:var(--t-4)}
+.comp small{display:block;margin-bottom:var(--e-4);font:var(--t-1) var(--fonte-mono);color:var(--ambar)}
+.sub-rotulo{display:block;margin:var(--e-5) 0 var(--e-3);font:var(--t-1) var(--fonte-mono);color:var(--texto-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:var(--raio-p);border:1px solid var(--linha-forte);font-size:var(--t-2);color:var(--texto);background:rgba(255,255,255,.02);transition:border-color var(--rapido),color var(--rapido),transform var(--rapido) var(--curva)}
+.chips span:hover{border-color:var(--led);color:var(--led);transform:translateY(-2px)}
+
+/* formação e contato */
+.duas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:var(--e-6)}
+.duas h3{margin:0 0 6px;font-size:var(--t-4)}
+.duas p{margin:0;color:var(--texto-2);font-size:var(--t-2)}
+.duas time{display:block;margin-bottom:10px;font:var(--t-1) var(--fonte-mono);color:var(--led)}
+.contato{text-align:left}
+.canais{display:grid;gap:12px;margin:var(--e-6) 0;max-width:520px}
+.canal{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:var(--raio);border:1px solid var(--linha);background:var(--superficie);backdrop-filter:blur(12px);transition:border-color var(--rapido),transform var(--rapido) var(--curva);min-height:64px}
+.canal:hover{border-color:var(--led);transform:translateX(6px)}
+.canal span{font:var(--t-1) var(--fonte-mono);color:var(--texto-3)}
+.canal b{font-weight:600;word-break:break-word}
+.rodape{margin-top:var(--e-7);font:var(--t-1) var(--fonte-mono);color:var(--texto-3)}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .trilho{display:none}
+  .leitura{display:none}
+  .vinheta{background:radial-gradient(120% 90% at 50% 50%,transparent 35%,rgba(4,7,6,.8) 100%),linear-gradient(rgba(7,10,9,.4),rgba(7,10,9,.4))}
+  .grade-proj,.grade-comp,.duas{grid-template-columns:1fr}
+  .canal{flex-direction:column;align-items:flex-start;gap:4px}
+  .sec{padding-top:96px;padding-bottom:72px}
+  .sec.fim-de-linha{justify-content:flex-start}
 }
-
-/* HERO */
-.hero{padding:72px 0 64px;background:linear-gradient(180deg,var(--bg-soft),var(--bg))}
-.mono-lg{width:76px;height:76px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;letter-spacing:1px;margin-bottom:24px}
-.hero h1{font-size:clamp(32px,5vw,48px);font-weight:700;margin-bottom:8px}
-.hero .title{font-size:clamp(17px,2.2vw,20px);color:var(--blue);font-weight:600;margin-bottom:20px}
-.hero .lead{font-size:17px;font-weight:400;max-width:600px;margin-bottom:26px}
-.contact-line{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14.5px;color:var(--muted);margin-bottom:30px}
-.contact-line span,.contact-line a{display:inline-flex;align-items:center;gap:7px;word-break:break-word}
-.contact-line a{color:var(--body)}
-.btn-site{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--line-strong);color:var(--text);background:#fff}
-.btn-site:hover{text-decoration:none;border-color:var(--navy);color:var(--text)}
-.btn-site.primary{background:var(--navy);border-color:var(--navy);color:#fff}
-.btn-site.primary:hover{background:#13355f;color:#fff}
-
-.profile-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(11,37,69,.07);padding:26px 26px 10px}
-.profile-card h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;margin-bottom:12px}
-.profile-card dl{margin:0}
-.profile-card .row-item{padding:13px 0;border-top:1px solid var(--line)}
-.profile-card dt{font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:2px}
-.profile-card dd{color:var(--text);font-weight:600;font-size:15px;line-height:1.45;margin:0}
-.status{display:inline-flex;align-items:center;gap:8px}
-.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a;flex:none}
-
-/* SECTIONS */
-section{padding:76px 0;border-top:1px solid var(--line)}
-section.alt{background:var(--bg-soft)}
-.sec-label{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);font-weight:600;margin-bottom:10px}
-.sec-head h2{font-size:clamp(26px,3.4vw,32px);font-weight:700;margin:0}
-.sec-head p{margin-top:10px;color:var(--muted);max-width:640px}
-
-.about p{margin-bottom:16px;max-width:720px}
-.about strong{color:var(--text);font-weight:600}
-.hl{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:#fff;height:100%}
-.hl b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
-.hl span{font-size:14px;color:var(--muted)}
-
-/* EXPERIENCE */
-.xp{padding:28px 0;border-top:1px solid var(--line)}
-.xp:first-child{border-top:none;padding-top:8px}
-.xp .when{font-size:14px;color:var(--muted);font-weight:500}
-.xp .tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:600}
-.xp h3{font-size:19px;font-weight:600;margin-bottom:2px}
-.xp .org{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:12px}
-.dots{list-style:none;display:grid;gap:8px;padding:0;margin:0}
-.dots li{position:relative;padding-left:18px}
-.dots li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--line-strong)}
-.dots li strong{color:var(--text);font-weight:600}
-
-/* PROJECTS */
-.proj{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;height:100%;transition:border-color .15s,box-shadow .15s}
-.proj:hover{border-color:var(--line-strong);box-shadow:0 8px 24px rgba(11,37,69,.06)}
-.proj.featured{border-top:3px solid var(--navy)}
-.proj .kind{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:8px}
-.proj .kind.real{color:#15803d}
-.proj h3{font-size:19px;font-weight:600;margin-bottom:8px}
-.proj p{font-size:15px;margin-bottom:16px;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.tags span{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--bg-soft);border:1px solid var(--line);color:var(--text)}
-.proj .link{font-size:14.5px;font-weight:600;margin-top:auto}
-.feat{list-style:none;display:grid;gap:9px;font-size:14.5px;padding:0;margin:0}
-.feat li{display:flex;gap:10px}
-.feat li::before{content:"";flex:none;width:14px;height:14px;margin-top:4px;border-radius:50%;background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%231f5fbf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
-.feat-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:10px}
-@media (min-width:992px){.feat-col{border-left:1px solid var(--line);padding-left:28px !important}}
-.case{display:grid;gap:12px;margin-bottom:18px}
-.case dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);font-weight:700;margin-bottom:2px}
-.case dd{font-size:15px;margin:0}
-
-.others{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 26px}
-.others h3{font-size:17px;font-weight:600;margin-bottom:6px}
-.others ul{list-style:none;padding:0;margin:0}
-.others li{padding:13px 0;border-top:1px solid var(--line);font-size:14.5px}
-.others li:first-child{border-top:none}
-.others b{color:var(--text);font-weight:600}
-.others em{font-style:normal;color:var(--muted);font-size:13px}
-
-/* TCC */
-.research{background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px}
-.research h3{font-size:20px;font-weight:600;margin-bottom:14px}
-.research p{margin-bottom:12px;font-size:15.5px}
-.research strong{color:var(--text)}
-.research dl{margin:0}
-.research .row-item{padding:12px 0;border-top:1px solid var(--line)}
-.research .row-item:first-child{border-top:none;padding-top:0}
-.research dt{font-size:12.5px;color:var(--muted);font-weight:500}
-.research dd{color:var(--text);font-size:14.5px;font-weight:500;margin:0}
-
-/* SKILLS */
-.skill{padding:18px 0;border-top:1px solid var(--line);height:100%}
-.skill h3{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px}
-.skill p{font-size:15px}
-
-/* EDUCATION */
-.card-site{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;height:100%}
-.card-site h3{font-size:17px;font-weight:600;margin-bottom:2px}
-.card-site .org{color:var(--blue);font-weight:600;font-size:14.5px;margin-bottom:10px}
-.card-site p{font-size:15px}
-.certs{list-style:none;padding:0;margin:0}
-.certs li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--text)}
-.certs li:first-child{border-top:none;padding-top:2px}
-.certs li span{color:var(--muted);white-space:nowrap}
-.certs-total{margin-top:10px;font-size:13.5px;color:var(--muted)}
-
-/* CONTACT */
-.contact-sec{background:var(--navy);color:#d7e0ec;border-top:none}
-.contact-sec .sec-label{color:#9fb8da}
-.contact-sec h2{color:#fff}
-.contact-sec .sec-head p{color:#c3cfdf}
-.contact-item{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:18px 20px;color:#fff;display:block;height:100%}
-.contact-item:hover{text-decoration:none;background:rgba(255,255,255,.06);color:#fff}
-.contact-item small{display:block;color:#9fb8da;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:4px}
-.contact-item b{font-weight:600;font-size:15px;word-break:break-word}
-footer{background:#081b33;color:#8ea3bf;font-size:13.5px;padding:22px 0}
-
-/* RESPONSIVE */
-@media (max-width:991.98px){
-  .hero{padding:48px 0}
-  section{padding:56px 0}
-  .research,.proj{padding:22px}
-}
-@media (max-width:575.98px){
-  .container{padding-left:16px;padding-right:16px}
-  .cta .btn-site{flex:1 1 100%}
-  .others{padding:20px}
-  .certs li{flex-direction:column;gap:0}
-}
-@media print{
-  .site-nav,.cta{display:none !important}
-  section{padding:28px 0;break-inside:avoid}
-  .contact-sec{background:#fff;color:var(--body)}
-  .contact-sec h2{color:var(--text)}
-  .contact-item{color:var(--text);border-color:var(--line)}
+@media (hover:none){.luz-cursor{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .w>span{transform:none}.rv{opacity:1;transform:none;filter:none}
 }
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><pre id="bootTxt"></pre></div>
+<div class="barra" id="barra"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="vinheta"></div>
+<div class="grao"></div>
+<div class="luz-cursor" id="luz"></div>
 
-<nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Navegação principal">
-  <div class="container">
-    <a href="#inicio" class="navbar-brand"><span class="mono">RML</span>Ricardo Mendes Lima</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">Menu</button>
-    <div class="collapse navbar-collapse" id="menu">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
-        <li class="nav-item"><a class="nav-link" href="#experiencia">Experiência</a></li>
-        <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
-        <li class="nav-item"><a class="nav-link" href="#pesquisa">TCC</a></li>
-        <li class="nav-item"><a class="nav-link" href="#competencias">Competências</a></li>
-        <li class="nav-item"><a class="nav-link" href="#formacao">Formação</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
-        <li class="nav-item"><a class="nav-link cv" href="Ricardo-Mendes-Lima-Desenvolvedor-Junior.pdf" download>Currículo</a></li>
-      </ul>
-    </div>
-  </div>
+<header class="nav">
+  <a class="marca" href="#inicio" aria-label="Início"><i>RML</i><span>Ricardo Mendes Lima</span></a>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#competencias">Competências</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a class="btn led" href="Ricardo-Mendes-Lima-Curriculo.pdf" download>
+    <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Currículo
+  </a>
+</header>
+
+<nav class="trilho" aria-label="Seções">
+  <a href="#inicio" data-r="01 · início" aria-label="Início"></a>
+  <a href="#sobre" data-r="02 · sobre" aria-label="Sobre"></a>
+  <a href="#experiencia" data-r="03 · experiência" aria-label="Experiência"></a>
+  <a href="#projetos" data-r="04 · projetos" aria-label="Projetos"></a>
+  <a href="#competencias" data-r="05 · competências" aria-label="Competências"></a>
+  <a href="#formacao" data-r="06 · formação" aria-label="Formação"></a>
+  <a href="#contato" data-r="07 · contato" aria-label="Contato"></a>
 </nav>
+<div class="leitura" id="leitura" aria-hidden="true">posição <b id="lz">0.0</b> m · rack <b id="lr">00</b>/<span id="lt">16</span><br>link <b>up</b> · latência <b id="ll">2</b> ms</div>
 
-<main id="inicio">
+<main id="conteudo">
 
-  <div class="hero">
-    <div class="container">
-      <div class="row g-4 g-lg-5 align-items-start">
-        <div class="col-lg-7">
-          <div class="mono-lg" aria-hidden="true">RML</div>
-          <h1>Ricardo Mendes Lima</h1>
-          <div class="title">Desenvolvedor Júnior · Estagiário de TI</div>
-          <p class="lead">Estudante do último período de Sistemas de Informação, com um sistema de gestão em uso diário por um cliente real e experiência na implantação de um agente de inteligência artificial em ambiente corporativo. Em busca da primeira oportunidade em TI como Desenvolvedor Júnior ou em programa de trainee.</p>
-          <div class="contact-line">
-            <span><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Governador Valadares – MG</span>
-            <a href="https://wa.me/5527997558023" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>(27) 99755-8023</a>
-            <a href="mailto:ricardospadetto0303@gmail.com"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>ricardospadetto0303@gmail.com</a>
-            <a href="https://github.com/Ricardospadetto03" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>github.com/Ricardospadetto03</a>
-          </div>
-          <div class="cta d-flex flex-wrap gap-2">
-            <a class="btn-site primary" href="Ricardo-Mendes-Lima-Desenvolvedor-Junior.pdf" download><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Baixar currículo</a>
-            <a class="btn-site" href="#projetos">Ver projetos</a>
-            <a class="btn-site" href="#contato">Entrar em contato</a>
-          </div>
-        </div>
+<section class="sec" id="inicio">
+  <button class="rede-alvo" id="redeBtn" type="button" aria-pressed="false" aria-label="Reunir a rede nas letras SI, de Sistemas de Informação"></button>
+  <p class="rede-dica" id="redeDica" aria-hidden="true"><i></i><span>clique na rede</span></p>
+  <div class="col">
+    <div class="estado rv"><i></i>Disponível · Governador Valadares, MG</div>
+    <h1 data-palavras>Ricardo <em>Mendes</em> Lima</h1>
+    <p class="sub rv" style="--d:500ms">Tecnologia da Informação: sistemas, dados e suporte.</p>
+    <p class="lead rv" style="--d:650ms">Bacharel em Sistemas de Informação pela Univale, com 222 horas de estágio de TI em uma empresa de terceirização de serviços. No estágio e em projetos, trabalhei com suporte a usuários, sistemas, dados e automação. Estou aberto a oportunidades na área de TI, em desenvolvimento, suporte, infraestrutura ou dados, e a programas de trainee.</p>
+    <div class="acoes rv" style="--d:800ms">
+      <a class="btn led" href="#contato" data-mag>Entre em contato</a>
+      <a class="btn" href="#projetos" data-mag>Ver projetos</a>
+    </div>
+    <div class="dica rv" style="--d:1000ms"><i></i>role para explorar</div>
+  </div>
+</section>
 
-        <div class="col-lg-5">
-          <aside class="profile-card">
-            <h2>Resumo</h2>
-            <dl>
-              <div class="row-item"><dt>Situação</dt><dd><span class="status">Disponível para novas oportunidades</span></dd></div>
-              <div class="row-item"><dt>Objetivo</dt><dd>Vaga de Desenvolvedor Júnior ou programa de trainee em TI</dd></div>
-              <div class="row-item"><dt>Atuação atual</dt><dd>Estagiário de TI na DP Serviços</dd></div>
-              <div class="row-item"><dt>Formação</dt><dd>Sistemas de Informação · Univale · conclusão em 2026</dd></div>
-              <div class="row-item"><dt>Principais tecnologias</dt><dd>JavaScript, Node.js, Express, React, SQLite, Firebase</dd></div>
-              <div class="row-item"><dt>Áreas de interesse</dt><dd>Desenvolvimento de sistemas, análise de dados e automação com IA</dd></div>
-            </dl>
-          </aside>
-        </div>
+<section class="sec fim-de-linha" id="sobre">
+  <div class="col">
+    <div class="etiqueta rv">02 · sobre</div>
+    <h2 data-palavras>Perfil <em>profissional</em></h2>
+    <p class="lead rv">No estágio, atendi usuários das áreas administrativa, financeira e de RH, desenvolvi e publiquei um sistema interno de custos e participei da auditoria e da limpeza de dados de um ERP em produção. Fora do estágio, entreguei um sistema de gestão que uma loja usa todos os dias. Tenho noções básicas de redes, bancos de dados e hardware. Trabalho de forma cuidadosa: testo antes de entregar e registro o que encontro em relatório.</p>
+    <div class="numeros">
+      <div class="carta num rv" style="--d:0ms" data-tilt><b data-conta="222">0</b><span>horas de estágio de TI</span></div>
+      <div class="carta num rv" style="--d:120ms" data-tilt><b data-conta="2026">0</b><span>ano de conclusão do bacharelado, Univale</span></div>
+      <div class="carta num rv" style="--d:240ms" data-tilt><b data-conta="260">0</b><span>testes automatizados no bot de agendamento</span></div>
+      <div class="carta num rv" style="--d:360ms" data-tilt><b data-conta="2" data-sufixo=" sistemas">0</b><span>desenvolvidos e em uso por clientes reais</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experiencia">
+  <div class="larga">
+    <div class="etiqueta rv">03 · experiência</div>
+    <h2 data-palavras>Trajetória <em>profissional</em></h2>
+    <div class="linha-tempo">
+      <article class="carta rv" data-tilt>
+        <div class="cargo"><h3>Estagiário de TI</h3><time>out/2026 – dez/2026 · 222 h</time></div>
+        <p class="onde">DP Serviços · Governador Valadares, MG · empresa de terceirização de serviços</p>
+        <ul>
+          <li>Atendi colaboradores dos setores administrativo, departamento pessoal, financeiro e RH em demandas de TI do dia a dia.</li>
+          <li>Ajudei na implantação e nos testes de um agente de IA interno, que edita planilhas, organiza arquivos e responde dúvidas dos colaboradores, e automatizei rotinas repetitivas com planilhas e arquivos.</li>
+          <li>Desenvolvi e publiquei um sistema interno de custos e orçamentos que substituiu uma planilha. Testei tela por tela, conferi os valores contra a planilha e o cliente aprovou a versão final.</li>
+          <li>Auditei, em modo somente leitura, os contratos de um ERP em produção e montei uma planilha de divergências para o sistema novo ficar igual ao atual.</li>
+          <li>Participei da limpeza de dados do ERP, removendo registros de contas a receber de uma das unidades sem alterar as demais.</li>
+          <li>Validei um ERP em desenvolvimento contra o ERP em uso, com relatório de mais de dez erros priorizados, e levantei integrações por API para notas fiscais e ponto eletrônico.</li>
+        </ul>
+      </article>
+      <article class="carta rv" data-tilt>
+        <div class="cargo"><h3>Desenvolvedor freelancer</h3><time>fev/2026 – atual</time></div>
+        <p class="onde">Essencial Cosméticos · loja de pequeno porte</p>
+        <ul>
+          <li>Desenvolvi o sistema de gestão da loja, que substituiu o caderno e a planilha e é usado todo dia: vendas por comanda, estoque, fechamento de caixa e dashboard mensal com faturamento, lucro e produtos mais vendidos.</li>
+          <li>Estruturei o backend em camadas, com login JWT e perfis de acesso, backup diário, testes de integração e instalador para Windows.</li>
+        </ul>
+        <div class="tags" style="margin-top:var(--e-4)"><span>Node.js</span><span>Express</span><span>SQLite</span><span>React</span><span>Electron</span></div>
+        <a class="repo" href="https://github.com/Ricardospadetto03/essencial-cosmeticos-pdv" target="_blank" rel="noopener">github.com/Ricardospadetto03/essencial-cosmeticos-pdv →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projetos">
+  <div class="larga">
+    <div class="etiqueta rv">04 · projetos</div>
+    <h2 data-palavras>Projetos <em>selecionados</em></h2>
+    <div class="grade-proj">
+      <article class="carta proj rv" data-tilt>
+        <div class="topo"><span class="selo"><i></i>em uso</span><span>estágio · DP Serviços</span></div>
+        <h3>Sistema interno de custos e orçamentos</h3>
+        <p>Substituiu uma planilha em Excel de cargos e orçamentos. Segui à risca as regras da planilha, sem alterar nenhum dado existente, e testei tela por tela conferindo os valores. O cliente aprovou a versão final.</p>
+        <p class="papel">Meu papel: desenvolvimento, testes e publicação.</p>
+        <div class="tags"><span>Sistema web</span><span>Banco de dados</span><span>Validação de valores</span><span>Interface simples</span></div>
+      </article>
+      <article class="carta proj rv" data-tilt style="--d:100ms">
+        <div class="topo"><span class="selo"><i></i>em produção</span><span>freelancer</span></div>
+        <h3>Essencial Cosméticos · sistema de gestão</h3>
+        <p>Substituiu o caderno e a planilha de uma loja e é usado todo dia: vendas por comanda, estoque, fechamento de caixa e dashboard mensal com faturamento, lucro e produtos mais vendidos. Backend em camadas, login JWT com perfis de acesso, backup diário, testes de integração e instalador para Windows.</p>
+        <p class="papel">Meu papel: projeto e desenvolvimento completos.</p>
+        <div class="tags"><span>Node.js</span><span>Express</span><span>SQLite</span><span>React</span><span>Electron</span><span>JWT</span></div>
+        <a class="repo" href="https://github.com/Ricardospadetto03/essencial-cosmeticos-pdv" target="_blank" rel="noopener">ver repositório →</a>
+      </article>
+      <article class="carta proj rv" data-tilt>
+        <div class="topo"><span class="selo ambar"><i></i>em implantação</span><span>WhatsApp</span></div>
+        <h3>Dinei Motos · bot de agendamento</h3>
+        <p>Faz o primeiro contato com os clientes da oficina, entende datas em linguagem natural, garante uma revisão por dia com transações no Firestore e envia lembretes na véspera. Tem 260 verificações em testes automatizados.</p>
+        <p class="papel">Meu papel: projeto e desenvolvimento completos.</p>
+        <div class="tags"><span>Node.js</span><span>Firebase</span><span>Firestore</span></div>
+        <a class="repo" href="https://github.com/Ricardospadetto03/bot-de-atendimento-dinei-motos" target="_blank" rel="noopener">ver repositório →</a>
+      </article>
+      <article class="carta proj rv" data-tilt style="--d:100ms">
+        <div class="topo"><span class="selo"><i></i>projeto integrador</span><span>em equipe</span></div>
+        <h3>Quatro Patas · gestão veterinária</h3>
+        <p>Backend e integração com o banco de dados: pets, vacinas, atendimentos, relatórios em PDF e API documentada no Swagger.</p>
+        <p class="papel">Meu papel: backend e banco de dados, em equipe.</p>
+        <div class="tags"><span>Node.js</span><span>Express</span><span>Sequelize</span><span>MySQL</span></div>
+        <a class="repo" href="https://github.com/Victor-AraujoL/4-PATAS" target="_blank" rel="noopener">ver repositório →</a>
+      </article>
+      <article class="carta proj rv" data-tilt>
+        <div class="topo"><span class="selo"><i></i>estágio</span><span>dados e ERP</span></div>
+        <h3>Auditoria e validação de ERP</h3>
+        <p>Auditoria, em modo somente leitura, dos contratos de um ERP em produção, com planilha de divergências para o sistema novo ficar igual ao atual. Participação na limpeza de dados e validação de um ERP em desenvolvimento, com relatório de mais de dez erros priorizados.</p>
+        <p class="papel">Meu papel: auditoria, validação e relatório.</p>
+        <div class="tags"><span>Auditoria de dados</span><span>ERP</span><span>Planilhas</span><span>Integrações por API</span></div>
+      </article>
+      <article class="carta proj rv" data-tilt style="--d:100ms">
+        <div class="topo"><span class="selo"><i></i>acadêmico</span><span>Univale</span></div>
+        <h3>Dashboard em Power BI</h3>
+        <p>Dashboard com dados abertos sobre afastamentos de servidores federais, com tratamento dos dados e visualizações para análise.</p>
+        <p class="papel">Projeto da graduação.</p>
+        <div class="tags"><span>Power BI</span><span>Dados abertos</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="competencias">
+  <div class="larga">
+    <div class="etiqueta rv">05 · competências</div>
+    <h2 data-palavras>Competências <em>técnicas</em></h2>
+    <div class="grade-comp">
+      <div class="carta comp rv" data-tilt>
+        <h3>Desenvolvimento</h3><small>onde tenho mais prática</small>
+        <div class="chips"><span>JavaScript</span><span>Node.js</span><span>Express</span><span>APIs REST</span><span>Electron</span><span>HTML e CSS</span><span>Git e GitHub</span></div>
+      </div>
+      <div class="carta comp rv" data-tilt style="--d:100ms">
+        <h3>Dados e ERP</h3><small>no dia a dia do estágio</small>
+        <div class="chips"><span>SQL</span><span>SQLite</span><span>MySQL</span><span>Supabase</span><span>Firebase Firestore</span><span>GestãoClick</span><span>Auditoria e limpeza de dados</span><span>Power BI</span></div>
+      </div>
+      <div class="carta comp rv" data-tilt>
+        <h3>IA e automação</h3><small>do estágio e de projetos</small>
+        <div class="chips"><span>Agentes de IA</span><span>Bots de WhatsApp</span><span>Automação de planilhas</span><span>Fluxos de arquivos</span></div>
+      </div>
+      <div class="carta comp rv" data-tilt style="--d:100ms">
+        <h3>Redes (noções)</h3><small>noções básicas</small>
+        <div class="chips"><span>IPv4 e máscara</span><span>Gateway</span><span>DHCP</span><span>DNS</span><span>TCP/UDP</span><span>ping</span><span>ipconfig</span></div>
       </div>
     </div>
   </div>
+</section>
 
-  <section id="sobre">
-    <div class="container">
-      <div class="sec-head mb-2">
-        <div class="sec-label">Sobre</div>
-        <h2>Perfil profissional</h2>
-      </div>
-      <div class="about mt-4">
-        <p>Sou estudante do último período de <strong>Sistemas de Informação na Univale</strong>, em Governador Valadares. Minha base é o desenvolvimento com <strong>JavaScript e Node.js</strong>, e já apliquei esse conhecimento fora da sala de aula: desenvolvi e entreguei um <strong>sistema de gestão de estoque, vendas e caixa</strong> que hoje é utilizado diariamente por um cliente. Também desenvolvi um <strong>bot de WhatsApp</strong> para agendar revisões de uma oficina de motos, que está em fase de implantação.</p>
-        <p>Atualmente sou <strong>estagiário de TI na DP Serviços</strong>, onde participo da implantação e dos testes do Thor, um agente de inteligência artificial que automatiza tarefas internas da empresa, e presto suporte aos colaboradores no uso da ferramenta. O tema dialoga diretamente com meu TCC, que estuda a <strong>inteligência artificial como suporte à tomada de decisão gerencial</strong>.</p>
-        <div class="row g-3 mt-2">
-          <div class="col-md-4"><div class="hl"><b>Sistema em produção</b><span>Gestão de estoque, vendas e caixa usada diariamente por um cliente</span></div></div>
-          <div class="col-md-4"><div class="hl"><b>Inteligência artificial</b><span>Implantação e testes de agente de IA no estágio</span></div></div>
-          <div class="col-md-4"><div class="hl"><b>Código testado</b><span>Testes automatizados nos projetos Essencial Cosméticos e Dinei Motos</span></div></div>
-        </div>
-      </div>
+<section class="sec" id="formacao" style="min-height:70vh">
+  <div class="larga">
+    <div class="etiqueta rv">06 · formação</div>
+    <h2 data-palavras>Formação e <em>cursos</em></h2>
+    <div class="duas">
+      <div class="carta rv" data-tilt><time>2023 – 2026</time><h3>Bacharelado em Sistemas de Informação</h3><p>Univale, Governador Valadares, MG. TCC em grupo: inteligência artificial como suporte à tomada de decisão gerencial em pequenas empresas.</p></div>
+      <div class="carta rv" data-tilt style="--d:100ms"><time>Fundação Bradesco</time><h3>Cursos complementares</h3><div class="chips" style="margin-top:var(--e-3)"><span>Administrando Banco de Dados · 15 h</span><span>Fundamentos de TI: Hardware e Software · 7 h</span><span>Comunicação e Mobilização com IA · 2 h</span><span>Site Simples com HTML, CSS e JavaScript</span><span>Scratch e Computação Física</span><span>Empreendedorismo e Inovação</span></div></div>
+      <div class="carta rv" data-tilt style="--d:200ms"><time>idiomas e habilitação</time><h3>Português e inglês</h3><p>Português nativo. Inglês intermediário, com leitura e escrita técnica.</p><h3 style="margin-top:var(--e-4)">CNH categorias A e B</h3><p>Habilitação para moto e carro.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="experiencia" class="alt">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-label">Experiência</div>
-        <h2>Trajetória profissional</h2>
-      </div>
-      <div class="mt-4">
-        <article class="xp"><div class="row g-2 g-lg-5">
-          <div class="col-lg-3 when">out/2026 – atual <span class="tag ms-2 ms-lg-0 mt-lg-2 d-lg-block" style="width:fit-content">Atual</span></div>
-          <div class="col-lg-9">
-            <h3>Estagiário de TI</h3>
-            <div class="org">DP Serviços · Governador Valadares – MG</div>
-            <ul class="dots">
-              <li><strong>Implantação e testes do Thor</strong>, agente de IA que edita planilhas, envia arquivos ao Dropbox e responde dúvidas sobre a empresa: validação das respostas, identificação de falhas e reporte de ajustes.</li>
-              <li><strong>Suporte aos colaboradores</strong> no uso do agente e em demandas de TI do dia a dia, com acompanhamento até a solução.</li>
-              <li><strong>Automação de planilhas e arquivos</strong>, organizando fluxos para que tarefas repetitivas sejam executadas pelo agente.</li>
-            </ul>
-          </div>
-        </div></article>
-        <article class="xp"><div class="row g-2 g-lg-5">
-          <div class="col-lg-3 when">2026</div>
-          <div class="col-lg-9">
-            <h3>Desenvolvedor · Projeto sob demanda</h3>
-            <div class="org">Cliente: Essencial Cosméticos</div>
-            <ul class="dots">
-              <li><strong>Atendimento direto ao cliente</strong> em todas as etapas: levantamento de requisitos, desenvolvimento, entrega e ajustes após o uso real.</li>
-              <li>Desenvolvimento individual, da definição das funcionalidades ao instalador para Windows. <a href="#projetos">Detalhes técnicos em Projetos</a>.</li>
-            </ul>
-          </div>
-        </div></article>
-      </div>
+<section class="sec" id="contato" style="min-height:90vh">
+  <div class="col contato">
+    <div class="etiqueta rv">07 · contato</div>
+    <h2 data-palavras>Entre em <em>contato</em></h2>
+    <p class="lead rv">Estou em busca de uma oportunidade na área de TI, em desenvolvimento, suporte, infraestrutura ou dados. Pode me chamar pelo WhatsApp ou por e-mail.</p>
+    <div class="canais">
+      <a class="canal rv" href="https://wa.me/5527997558023" target="_blank" rel="noopener"><span>whatsapp</span><b>(27) 99755-8023</b></a>
+      <a class="canal rv" style="--d:100ms" href="mailto:ricardospadetto0303@gmail.com"><span>e-mail</span><b>ricardospadetto0303@gmail.com</b></a>
+      <a class="canal rv" style="--d:200ms" href="https://github.com/Ricardospadetto03" target="_blank" rel="noopener"><span>github</span><b>github.com/Ricardospadetto03</b></a>
     </div>
-  </section>
+    <div class="acoes rv"><a class="btn led" href="Ricardo-Mendes-Lima-Curriculo.pdf" download data-mag>Baixar currículo em PDF</a></div>
+    <p class="rodape rv">© 2026 Ricardo Mendes Lima · Governador Valadares, MG</p>
+  </div>
+</section>
 
-  <section id="projetos">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-label">Projetos</div>
-        <h2>Projetos selecionados</h2>
-        <p>Sistemas desenvolvidos para clientes, em equipe e na graduação.</p>
-      </div>
-
-      <div class="row g-4 mt-1">
-        <div class="col-12">
-          <article class="proj featured">
-            <div class="row g-4">
-              <div class="col-lg-7">
-                <div class="kind real">Cliente real · em produção</div>
-                <h3>Essencial Cosméticos · Sistema de Gestão</h3>
-                <dl class="case">
-                  <div><dt>Contexto</dt><dd>A Essencial Cosméticos, uma loja de pequeno porte, controlava vendas e estoque em caderno e planilha, e precisava reunir estoque, vendas, comandas e caixa em um único sistema, com acesso separado para administrador e funcionários.</dd></div>
-                  <div><dt>Solução</dt><dd>Aplicativo desktop para Windows (Electron) com frontend em React e API em Node.js/Express sobre SQLite, organizada em camadas (rotas, controllers, services e repositories), com autenticação JWT, relatórios em PDF e backup automático diário.</dd></div>
-                  <div><dt>Resultado</dt><dd>Sistema entregue e utilizado diariamente pela loja.</dd></div>
-                </dl>
-                <div class="tags"><span>React</span><span>Vite</span><span>Node.js</span><span>Express</span><span>SQLite</span><span>Electron</span><span>JWT</span><span>PDFKit</span></div>
-                <a class="link" href="https://github.com/Ricardospadetto03/essencial-cosmeticos-pdv" target="_blank" rel="noopener">Ver repositório →</a>
-              </div>
-              <div class="col-lg-5 feat-col">
-                <div class="feat-title">Principais funcionalidades</div>
-                <ul class="feat">
-                  <li>Autenticação JWT e senhas criptografadas com bcrypt</li>
-                  <li>Perfis de administrador e funcionário</li>
-                  <li>Entrada e ajuste de estoque com histórico de movimentações</li>
-                  <li>Alertas de estoque mínimo e de validade</li>
-                  <li>Lista de reposição automática em PDF</li>
-                  <li>Vendas à vista e a prazo, com cálculo de troco</li>
-                  <li>Fechamento de caixa e relatório mensal em PDF</li>
-                  <li>Dashboard mensal com faturamento, lucro estimado e produtos mais vendidos</li>
-                  <li>Backup automático agendado</li>
-                  <li>Testes de integração da API</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <article class="proj">
-            <div class="kind">Em fase de implantação · WhatsApp</div>
-            <h3>Dinei Motos · Bot de Agendamento</h3>
-            <p>Bot de WhatsApp, em fase de implantação na oficina, para agendar revisões sem intervenção do dono: entende datas escritas em linguagem natural, garante uma revisão por dia com transações no Firestore, envia lembretes na véspera e passa a conversa para o dono quando necessário. Inclui menu de administração no próprio WhatsApp, painel web com o calendário em tempo real e 260 verificações em testes automatizados.</p>
-            <div class="tags"><span>Node.js</span><span>Firebase</span><span>Firestore</span><span>Baileys</span></div>
-            <a class="link" href="https://github.com/Ricardospadetto03/bot-de-atendimento-dinei-motos" target="_blank" rel="noopener">Ver repositório →</a>
-          </article>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <article class="proj">
-            <div class="kind">Projeto Integrador · em equipe</div>
-            <h3>Quatro Patas · Gestão Veterinária</h3>
-            <p>Sistema para a Associação Quatro Patas (Divinolândia de Minas/MG) com cadastro de pets, tutores, colaboradores, vacinas e atendimentos, relatórios em PDF e API documentada no Swagger. Atuação no backend e na integração com o banco de dados.</p>
-            <div class="tags"><span>Node.js</span><span>Express</span><span>Sequelize</span><span>MySQL</span><span>Bootstrap 5</span></div>
-            <a class="link" href="https://github.com/Victor-AraujoL/4-PATAS" target="_blank" rel="noopener">Ver repositório →</a>
-          </article>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <article class="proj">
-            <div class="kind">Acadêmico · Android</div>
-            <h3>App de Cadastro de Clientes</h3>
-            <p>Aplicativo Android em Java com banco local SQLite e busca de cidades em tempo real pela API do IBGE, com filtro que ignora acentos entre mais de 5.500 municípios.</p>
-            <div class="tags"><span>Java</span><span>Android Studio</span><span>SQLite</span><span>API IBGE</span></div>
-            <a class="link" href="https://github.com/Ricardospadetto03/app-cadastro-clientes-android" target="_blank" rel="noopener">Ver repositório →</a>
-          </article>
-        </div>
-      </div>
-
-      <div class="others">
-        <h3>Outros trabalhos</h3>
-        <ul>
-          <li><div class="row g-1 g-md-4"><b class="col-md-4">EVO Escapamentos · Loja virtual</b><span class="col-md-5">Protótipo de e-commerce para cliente, com catálogo de produtos e pedidos pelo WhatsApp.</span><em class="col-md-3">HTML, CSS, Bootstrap 5, JavaScript</em></div></li>
-          <li><div class="row g-1 g-md-4"><b class="col-md-4">API REST com Node.js e MySQL</b><span class="col-md-5">API CRUD com rotas, controllers e banco relacional, testada no Insomnia.</span><em class="col-md-3">Node.js, Express, MySQL</em></div></li>
-          <li><div class="row g-1 g-md-4"><b class="col-md-4">Dashboard em Power BI</b><span class="col-md-5">Painel com dados abertos sobre afastamentos de servidores federais, com tratamento de dados e drill-down.</span><em class="col-md-3">Power BI</em></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="pesquisa" class="alt">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-label">Pesquisa</div>
-        <h2>Trabalho de Conclusão de Curso</h2>
-      </div>
-      <div class="research mt-4">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-7">
-            <h3>Uso de Inteligência Artificial como suporte à tomada de decisão gerencial em pequenas empresas</h3>
-            <p>A pesquisa parte da constatação de que muitas decisões em pequenas empresas ainda são tomadas com base na intuição do gestor, sem apoio de dados estruturados, e analisa como sistemas de IA podem tornar esse processo mais seguro, ágil e fundamentado.</p>
-            <p>Fui responsável pela frente de <strong>sistemas de informação como suporte à decisão gerencial</strong>. O trabalho conclui que a IA não substitui o gestor, mas amplia sua capacidade analítica quando implantada de forma planejada, podendo ser um diferencial competitivo também para empresas de menor porte.</p>
-          </div>
-          <div class="col-lg-5">
-            <dl>
-              <div class="row-item"><dt>Instituição</dt><dd>Univale · Sistemas de Informação · 2026</dd></div>
-              <div class="row-item"><dt>Metodologia</dt><dd>Pesquisa bibliográfica sobre IA na gestão de pequenas empresas</dd></div>
-              <div class="row-item"><dt>Principais achados</dt><dd>Ganhos de eficiência, redução de custos e maior previsibilidade; barreiras financeiras, culturais e estruturais</dd></div>
-              <div class="row-item"><dt>Formato</dt><dd>Trabalho em grupo, com quatro integrantes</dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="competencias">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-label">Competências</div>
-        <h2>Conhecimentos técnicos</h2>
-      </div>
-      <div class="row gx-4 gx-lg-5 mt-3">
-        <div class="col-md-6"><div class="skill"><h3>Linguagens</h3><p>JavaScript, SQL, HTML, CSS, Java (acadêmico); noções de C# e Python</p></div></div>
-        <div class="col-md-6"><div class="skill"><h3>Back-end</h3><p>Node.js, Express, APIs REST, autenticação JWT, arquitetura em camadas, testes de integração</p></div></div>
-        <div class="col-md-6"><div class="skill"><h3>Front-end, desktop e mobile</h3><p>React, Vite, Bootstrap, Electron, Android (Java)</p></div></div>
-        <div class="col-md-6"><div class="skill"><h3>Bancos de dados</h3><p>SQLite, MySQL, Firebase Firestore, modelagem relacional, transações</p></div></div>
-        <div class="col-md-6"><div class="skill"><h3>Ferramentas</h3><p>Git, GitHub, GitHub Pages, Firebase Hosting, Insomnia, MySQL Workbench, Power BI, Pacote Office</p></div></div>
-        <div class="col-md-6"><div class="skill"><h3>IA e automação</h3><p>Agentes de IA, bots de WhatsApp, automação de planilhas e fluxos de arquivos</p></div></div>
-        <div class="col-md-6"><div class="skill"><h3>Conceitos</h3><p>Programação Orientada a Objetos, controle de acesso por perfil, máquina de estados, versionamento; noções de redes (IPv4, TCP/UDP, DNS)</p></div></div>
-        <div class="col-md-6"><div class="skill"><h3>Idiomas e outros</h3><p>Português nativo · Inglês intermediário (leitura e escrita) · CNH categorias A e B</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="formacao" class="alt">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-label">Formação</div>
-        <h2>Formação acadêmica e cursos</h2>
-      </div>
-      <div class="row g-4 mt-1">
-        <div class="col-lg-6">
-          <div class="card-site">
-            <h3>Bacharelado em Sistemas de Informação</h3>
-            <div class="org">Univale · Governador Valadares – MG</div>
-            <p>2023 – 2026, no último período, com conclusão prevista para o fim de 2026.</p>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="card-site">
-            <h3>Cursos complementares</h3>
-            <div class="org">Fundação Bradesco · Escola Virtual</div>
-            <ul class="certs">
-              <li>Administrando Banco de Dados<span>15h</span></li>
-              <li>Empreendedorismo e Inovação<span>12h</span></li>
-              <li>Fundamentos de TI: Hardware e Software<span>7h</span></li>
-              <li>Crie um Site Simples com HTML, CSS e JavaScript<span>2h</span></li>
-              <li>Comunicação e Mobilização com IA<span>2h</span></li>
-            </ul>
-            <div class="certs-total">Total de 38 horas · concluídos em 2026</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contato" class="contact-sec">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-label">Contato</div>
-        <h2>Vamos conversar</h2>
-        <p>Disponível para vagas de Desenvolvedor Júnior e programas de trainee em TI.</p>
-      </div>
-      <div class="row g-3 mt-2">
-        <div class="col-sm-6"><a class="contact-item" href="https://wa.me/5527997558023" target="_blank" rel="noopener"><small>Celular e WhatsApp</small><b>(27) 99755-8023</b></a></div>
-        <div class="col-sm-6"><a class="contact-item" href="mailto:ricardospadetto0303@gmail.com"><small>E-mail</small><b>ricardospadetto0303@gmail.com</b></a></div>
-        <div class="col-sm-6"><a class="contact-item" href="https://github.com/Ricardospadetto03" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/Ricardospadetto03</b></a></div>
-        <div class="col-sm-6"><a class="contact-item" href="Ricardo-Mendes-Lima-Desenvolvedor-Junior.pdf" download><small>Currículo</small><b>Baixar em PDF</b></a></div>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer>
-  <div class="container d-flex flex-wrap justify-content-between gap-2">
-    <span>© <span id="year">2026</span> Ricardo Mendes Lima</span>
-    <span>Governador Valadares – MG</span>
-  </div>
-</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduzido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toque=matchMedia('(hover: none)').matches;
+const leve=innerWidth<900||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const menu = document.getElementById('menu');
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    if (menu.classList.contains('show') && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+/* ---------- rede que forma SI ---------- */
+let formarSI=false;
+const redeBtn=$('#redeBtn'),redeDica=$('#redeDica');
+function dica(){redeBtn.setAttribute('aria-pressed',formarSI);redeDica.innerHTML=formarSI?'<i></i><span>Bacharelado em Sistemas de Informação<small>Univale · 2023 a 2026</small></span>':'<i></i><span>clique na rede</span>'}
+function soltarSI(){formarSI=false;dica()}
+redeBtn.addEventListener('click',()=>{formarSI=!formarSI;dica()});
+
+/* ---------- palavras por palavra ---------- */
+$$('[data-palavras]').forEach(el=>{
+  const out=[];
+  const walk=(n)=>{
+    n.childNodes.forEach(c=>{
+      if(c.nodeType===3){
+        c.textContent.split(/(\s+)/).forEach(p=>{
+          if(!p)return;
+          if(/^\s+$/.test(p)){out.push(document.createTextNode(' '));return}
+          const w=document.createElement('span');w.className='w';
+          const s=document.createElement('span');s.textContent=p;w.appendChild(s);out.push(w);
+        });
+      }else if(c.nodeType===1){
+        const clone=c.cloneNode(false);
+        const save=out.length;
+        walk(c);
+        const mine=out.splice(save);
+        mine.forEach(m=>clone.appendChild(m));
+        out.push(clone);
+      }
+    });
+  };
+  walk(el);
+  el.textContent='';
+  out.forEach(n=>el.appendChild(n));
+  $$('.w',el).forEach((w,i)=>w.firstChild.style.transitionDelay=(i*80)+'ms');
+});
+
+/* ---------- entrada por rolagem ---------- */
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');
+    if(e.target.classList.contains('rv')){const el=e.target,dl=parseInt(el.style.getPropertyValue('--d'))||0;setTimeout(()=>el.classList.remove('rv','in','feito'),1700+dl)}
+    if(e.target.dataset.palavras!==undefined)e.target.classList.add('in');
+    $$('[data-conta]',e.target).forEach(conta);
+    if(e.target.dataset.conta!==undefined)conta(e.target);
+    io.unobserve(e.target);
+  });
+},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+$$('main .carta li,main .chips span,main .tags span,main .cargo,main .onde,main .proj .topo,main .proj h3,main .proj p,main .repo,main .comp h3,main .comp small,main .duas h3,main .duas p,main .duas time,main .num b,main .num span,main .canal,main .acoes,main .rodape').forEach(el=>el.classList.add('rv'));
+const cont=new Map();
+$$('main .rv').forEach(el=>{if(el.style.getPropertyValue('--d'))return;const k=cont.get(el.parentNode)||0;cont.set(el.parentNode,k+1);el.style.setProperty('--d',Math.min(k*70,420)+'ms')});
+$$('.rv,[data-palavras]').forEach(el=>io.observe(el));
+function conta(el){
+  if(el._ok)return;el._ok=1;
+  const alvo=+el.dataset.conta,suf=el.dataset.sufixo||'';
+  if(reduzido){el.textContent=alvo+suf;return}
+  const t0=performance.now(),dur=1400;
+  const f=(t)=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(alvo*e)+suf;if(k<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+
+/* ---------- cursor: luz, inclinação, ímã ---------- */
+const luz=$('#luz');
+if(!toque&&!reduzido){
+  let lx=innerWidth/2,ly=innerHeight/2,tx=lx,ty=ly;
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;luz.classList.add('on')},{passive:true});
+  (function seguir(){lx+=(tx-lx)*.14;ly+=(ty-ly)*.14;luz.style.transform=`translate(${lx}px,${ly}px)`;requestAnimationFrame(seguir)})();
+  $$('[data-tilt]').forEach(c=>{
+    c.addEventListener('pointermove',e=>{
+      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');
+      c.style.transform=`perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateZ(0)`;
+    });
+    c.addEventListener('pointerleave',()=>{c.style.transform=''});
+  });
+  $$('[data-mag]').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
+    b.addEventListener('pointerleave',()=>{b.style.transform=''});
+  });
+}
+
+/* ---------- trilho, barra e links ---------- */
+const secs=$$('main .sec'),pontos=$$('.trilho a'),links=$$('.nav ul a');
+const so=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const id=e.target.id;
+    pontos.forEach(p=>p.classList.toggle('ativo',p.getAttribute('href')==='#'+id));
+    links.forEach(p=>p.classList.toggle('ativo',p.getAttribute('href')==='#'+id));
+  });
+},{threshold:.5});
+secs.forEach(s=>so.observe(s));
+
+/* ---------- abertura (boot) ---------- */
+const boot=$('#boot'),bootTxt=$('#bootTxt');
+const linhas=['<b>[ ok ]</b> carregando perfil','<b>[ ok ]</b> 2 sistemas em uso','<b>[ ok ]</b> 260 testes passando','<b>[ ok ]</b> abrindo portfólio'];
+function terminar(){boot.classList.add('fim');document.documentElement.classList.add('pronto');window.dispatchEvent(new Event('pronto'))}
+if(reduzido){boot.remove();document.documentElement.classList.add('pronto');setTimeout(()=>window.dispatchEvent(new Event('pronto')),0)}
+else{
+  let i=0;
+  const passo=()=>{
+    if(i<linhas.length){bootTxt.innerHTML+=linhas[i++]+'\n';setTimeout(passo,230)}
+    else{bootTxt.innerHTML+='<span class="cur"></span>';setTimeout(terminar,420)}
+  };
+  setTimeout(passo,200);
+}
+setTimeout(()=>{if(!document.documentElement.classList.contains('pronto'))terminar()},4200);
+
+/* ---------- cena 3D ---------- */
+let THREE;
+try{THREE=await import('three')}catch(e){document.documentElement.classList.add('sem-webgl')}
+if(THREE){
+const canvas=$('#stage');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!leve,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('sem-webgl')}
+if(renderer){
+const COR_FUNDO=0x070a09;
+renderer.setClearColor(COR_FUNDO,1);
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(COR_FUNDO,.03);
+const cam=new THREE.PerspectiveCamera(55,1,.1,160);
+
+const dc=new THREE.Group();scene.add(dc);
+const N=leve?10:16, PASSO=2.4, Z0=4;
+const rnd=(()=>{let s=20260812;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}})();
+const descartaveis=[];
+const guardar=o=>{descartaveis.push(o);return o};
+
+/* racks (corpo escuro + contorno) */
+const corpoGeo=guardar(new THREE.BoxGeometry(1,2.3,1.1));
+const corpoMat=guardar(new THREE.MeshBasicMaterial({color:0x0b1210,transparent:true}));
+const corpos=new THREE.InstancedMesh(corpoGeo,corpoMat,N*2);
+const m4=new THREE.Matrix4();
+const contorno=[],edges=new THREE.EdgesGeometry(corpoGeo),ep=edges.attributes.position;
+const lados=[-1,1];
+let idx=0;
+const leds={pos:[],ph:[],sp:[],kind:[]};
+const faixas=[];
+for(let i=0;i<N;i++){
+  const z=Z0-i*PASSO;
+  lados.forEach(lado=>{
+    const x=lado*2.3,y=1.15;
+    m4.makeTranslation(x,y,z);corpos.setMatrixAt(idx++,m4);
+    for(let k=0;k<ep.count;k++)contorno.push(ep.getX(k)+x,ep.getY(k)+y,ep.getZ(k)+z);
+    const face=x-lado*.5, fx=face-lado*.012;
+    for(let u=0;u<19;u++){
+      const yy=.16+u*.112;
+      faixas.push([x-lado*.505,yy,z]);
+      if(rnd()<.22)continue;
+      const n=3+Math.floor(rnd()*3);
+      for(let q=0;q<n;q++){
+        leds.pos.push(fx-lado*.02,yy,z-.34+q*(.68/(n-1||1)));
+        leds.ph.push(rnd()*40);leds.sp.push(.8+rnd()*5);
+        const r=rnd();leds.kind.push(r<.74?0:r<.9?1:2);
+      }
+    }
+  });
+}
+dc.add(corpos);
+const cg=guardar(new THREE.BufferGeometry());cg.setAttribute('position',new THREE.Float32BufferAttribute(contorno,3));
+dc.add(new THREE.LineSegments(cg,guardar(new THREE.LineBasicMaterial({color:0x1d6b4a,transparent:true,opacity:.75}))));
+
+/* painéis de cada unidade */
+const faixaGeo=guardar(new THREE.BoxGeometry(.02,.085,.9));
+const faixaMat=guardar(new THREE.MeshBasicMaterial({color:0x141f1b,transparent:true}));
+const fx=new THREE.InstancedMesh(faixaGeo,faixaMat,faixas.length);
+faixas.forEach((f,i)=>{m4.makeTranslation(f[0],f[1],f[2]);fx.setMatrixAt(i,m4)});
+dc.add(fx);
+
+/* LEDs (pontos que brilham e piscam) */
+const U={uT:{value:0},uScale:{value:600}};
+const ledGeo=guardar(new THREE.BufferGeometry());
+ledGeo.setAttribute('position',new THREE.Float32BufferAttribute(leds.pos,3));
+ledGeo.setAttribute('aPhase',new THREE.Float32BufferAttribute(leds.ph,1));
+ledGeo.setAttribute('aSpeed',new THREE.Float32BufferAttribute(leds.sp,1));
+ledGeo.setAttribute('aKind',new THREE.Float32BufferAttribute(leds.kind,1));
+const ledMat=guardar(new THREE.ShaderMaterial({
+  uniforms:{...U,uShow:{value:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`attribute float aPhase;attribute float aSpeed;attribute float aKind;uniform float uT;uniform float uScale;uniform float uShow;varying vec3 vC;varying float vB;
+  void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=-mv.z;
+  float b=smoothstep(-.15,.45,sin(uT*aSpeed+aPhase));vB=(.28+.72*b)*exp(-d*.032)*uShow;
+  vC=aKind<.5?vec3(.24,1.,.64):(aKind<1.5?vec3(1.,.69,.13):vec3(.36,.78,1.));
+  gl_PointSize=min(.07*uScale/d,34.);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying vec3 vC;varying float vB;
+  void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,0.,d);float c=smoothstep(.14,0.,d);
+  gl_FragColor=vec4(vC*(a*.6+c*1.3)*vB*1.7,1.);}`
+}));
+dc.add(new THREE.Points(ledGeo,ledMat));
+
+/* chão: malha técnica e faixas de dados */
+const comp=N*PASSO+10,gp=[];
+for(let x=-6;x<=6.001;x+=.6){gp.push(x,0,Z0+6,x,0,Z0+6-comp)}
+for(let z=Z0+6;z>=Z0+6-comp;z-=.6){gp.push(-6,0,z,6,0,z)}
+const gg=guardar(new THREE.BufferGeometry());gg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));
+dc.add(new THREE.LineSegments(gg,guardar(new THREE.LineBasicMaterial({color:0x0f3a2b,transparent:true,opacity:.55}))));
+
+/* bandeja de cabos no teto */
+const tp=[];
+[-1.3,0,1.3].forEach(x=>tp.push(x,2.75,Z0+6,x,2.75,Z0+6-comp));
+for(let z=Z0+6;z>=Z0+6-comp;z-=1.2)tp.push(-1.3,2.75,z,1.3,2.75,z);
+const tg=guardar(new THREE.BufferGeometry());tg.setAttribute('position',new THREE.Float32BufferAttribute(tp,3));
+dc.add(new THREE.LineSegments(tg,guardar(new THREE.LineBasicMaterial({color:0x1a5a42,transparent:true,opacity:.6}))));
+
+/* pacotes de dados correndo no chão */
+const PN=leve?90:220,pa={lane:[],z0:[],sp:[],pos:[]};
+for(let i=0;i<PN;i++){const l=[-1.1,-.55,0,.55,1.1][Math.floor(rnd()*5)];pa.lane.push(l);pa.z0.push(rnd()*comp);pa.sp.push(2.5+rnd()*7);pa.pos.push(0,0,0)}
+const pg=guardar(new THREE.BufferGeometry());
+pg.setAttribute('position',new THREE.Float32BufferAttribute(pa.pos,3));
+pg.setAttribute('aLane',new THREE.Float32BufferAttribute(pa.lane,1));
+pg.setAttribute('aZ',new THREE.Float32BufferAttribute(pa.z0,1));
+pg.setAttribute('aSp',new THREE.Float32BufferAttribute(pa.sp,1));
+const pm=guardar(new THREE.ShaderMaterial({
+  uniforms:{...U,uL:{value:comp},uShow:{value:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`attribute float aLane;attribute float aZ;attribute float aSp;uniform float uT;uniform float uScale;uniform float uL;uniform float uShow;varying float vB;varying float vK;
+  void main(){float z=${(Z0+6).toFixed(1)}-mod(aZ+uT*aSp,uL);vec4 mv=modelViewMatrix*vec4(aLane,.04,z,1.);float d=-mv.z;
+  vB=exp(-d*.035)*smoothstep(0.,2.,d)*uShow;vK=step(.5,fract(aZ*3.7));gl_PointSize=min(.11*uScale/d,26.);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying float vB;varying float vK;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,0.,d);
+  vec3 c=mix(vec3(.3,1.,.65),vec3(.4,.8,1.),vK);gl_FragColor=vec4(c*a*vB*1.5,1.);}`
+}));
+dc.add(new THREE.Points(pg,pm));
+
+/* topologia de rede: nuvem que forma as letras SI ao clicar */
+const UVis={value:1},UM={value:0},UMouse={value:new THREE.Vector3(999,999,0)},UPush={value:0};
+const DESL=`uniform float uVis;uniform vec3 uMouse;uniform float uPush;uniform float uM;uniform float uT;
+vec3 desloca(vec3 p){float w=mix(.14,.05,uM);
+p+=vec3(sin(uT*.6+p.y*1.7+p.z),cos(uT*.5+p.x*1.3),sin(uT*.4+p.x*.9))*w;
+vec2 dd=p.xy-uMouse.xy;float d=length(dd);float f=smoothstep(2.8,0.,d)*uPush;
+p.xy+=normalize(dd+vec2(1e-4))*f*1.2;p.z+=f*.7;return p;}`;
+const topo=new THREE.Group();topo.position.set(0,7.6,-19);topo.scale.setScalar(1.25);scene.add(topo);
+const NN=leve?180:340,nos=[];
+for(let i=0;i<NN;i++){const u=rnd()*2-1,t=rnd()*Math.PI*2,r=Math.sqrt(1-u*u),R=4.6+rnd()*1.4;nos.push(new THREE.Vector3(r*Math.cos(t)*R,u*R*.7,r*Math.sin(t)*R))}
+nos.push(new THREE.Vector3(0,0,0));
+const total=nos.length,hub=total-1;
+/* alvos: letras "SI" maiúsculas, grossas e arredondadas (S em dois arcos, I em barra) */
+const paresS=[];
+const alvos=(()=>{
+  const SS=3.2,pts=[],V=(x,y)=>new THREE.Vector3(x*SS,y*SS,(rnd()-.5)*.25),PI=Math.PI,XS=1.5,CX=-.45;
+  const off=[-.18,-.06,.06,.18],NF=off.length;
+  const sPos=(t,o)=>{
+    if(t<.5){const a=(25+250*(t/.5))*PI/180,r=.5-o;return[Math.cos(a)*r*XS+CX,.5+Math.sin(a)*r]}
+    const a=(90-250*((t-.5)/.5))*PI/180,r=.5+o;return[Math.cos(a)*r*XS+CX,-.5+Math.sin(a)*r];
+  };
+  const M=Math.floor(total/NF),nS=Math.round(M*.68),nI=M-nS;
+  const ligar=(ini,n)=>{for(let s=0;s<NF;s++)for(let k=0;k<n;k++){
+    if(k<n-1)paresS.push([pts[ini[s]+k],pts[ini[s]+k+1]]);
+    if(s<NF-1)paresS.push([pts[ini[s]+k],pts[ini[s+1]+k]]);
+  }};
+  const iniS=[];
+  for(let s=0;s<NF;s++){iniS.push(pts.length);for(let k=0;k<nS;k++){const p=sPos(k/(nS-1),off[s]);pts.push(V(p[0],p[1]))}}
+  ligar(iniS,nS);
+  const iniI=[];
+  for(let s=0;s<NF;s++){iniI.push(pts.length);for(let k=0;k<nI;k++){pts.push(V(1.1+off[s],-1.05+2.1*k/(nI-1)))}}
+  ligar(iniI,nI);
+  while(pts.length<total){const p=sPos(rnd(),0);pts.push(V(p[0],p[1]))}
+  return pts.slice(0,total);
+})();
+/* pareia nós e alvos pela posição em x para os caminhos não se cruzarem */
+const ordN=nos.map((v,i)=>i).sort((i,j)=>nos[i].x-nos[j].x),ordA=[...alvos].sort((p,q)=>p.x-q.x);
+const meta=new Array(total);ordN.forEach((ni,k)=>{meta[ni]=ordA[k]});
+/* ligações da nuvem */
+const lp=[],pares=[];
+nos.forEach((a,i)=>{
+  nos.map((b,j)=>[a.distanceTo(b),j]).filter(x=>x[1]!==i).sort((x,y)=>x[0]-y[0]).slice(0,2).forEach(([,j])=>{lp.push(a.x,a.y,a.z,nos[j].x,nos[j].y,nos[j].z);pares.push([a,nos[j]])});
+});
+for(let i=0;i<9;i++){const j=Math.floor(rnd()*(total-1));lp.push(0,0,0,nos[j].x,nos[j].y,nos[j].z);pares.push([nos[hub],nos[j]])}
+const lg=guardar(new THREE.BufferGeometry());lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+const matLinha=(cor,op)=>guardar(new THREE.ShaderMaterial({uniforms:{...U,uM:UM,uMouse:UMouse,uPush:UPush,uOp:{value:op},uCor:{value:new THREE.Color(cor)}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`${DESL}void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(desloca(position),1.);}`,
+  fragmentShader:`uniform float uOp;uniform vec3 uCor;void main(){gl_FragColor=vec4(uCor*uOp,1.);}`}));
+const matLC=matLinha(0x2fbf86,.28);
+topo.add(new THREE.LineSegments(lg,matLC));
+/* ligações das letras */
+const sp2=[];paresS.forEach(p=>sp2.push(p[0].x,p[0].y,p[0].z,p[1].x,p[1].y,p[1].z));
+const sg=guardar(new THREE.BufferGeometry());sg.setAttribute('position',new THREE.Float32BufferAttribute(sp2,3));
+const matLS=matLinha(0x3dffa3,0);
+topo.add(new THREE.LineSegments(sg,matLS));
+/* nós */
+const ngp=[],ngt=[],ngk=[],ngph=[],ngd=[];
+nos.forEach((n,i)=>{ngp.push(n.x,n.y,n.z);ngt.push(meta[i].x,meta[i].y,meta[i].z);ngk.push(i===hub?1:(rnd()<.2?2:0));ngph.push(rnd()*30);ngd.push(rnd())});
+const ng=guardar(new THREE.BufferGeometry());
+ng.setAttribute('position',new THREE.Float32BufferAttribute(ngp,3));
+ng.setAttribute('aT',new THREE.Float32BufferAttribute(ngt,3));
+ng.setAttribute('aKind',new THREE.Float32BufferAttribute(ngk,1));
+ng.setAttribute('aPhase',new THREE.Float32BufferAttribute(ngph,1));
+ng.setAttribute('aD',new THREE.Float32BufferAttribute(ngd,1));
+const nm=guardar(new THREE.ShaderMaterial({
+  uniforms:{...U,uM:UM,uMouse:UMouse,uPush:UPush,uVis:UVis},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`attribute vec3 aT;attribute float aKind;attribute float aPhase;attribute float aD;uniform float uScale;${DESL}varying vec3 vC;varying float vB;
+  void main(){float e=smoothstep(aD*.45,aD*.45+.55,uM);vec3 p=mix(position,aT,e);
+  p+=vec3(cos(aPhase),sin(aPhase*1.3),sin(aPhase*.7))*sin(e*3.14159)*1.6;
+  p=desloca(p);vec4 mv=modelViewMatrix*vec4(p,1.);float d=-mv.z;vB=(.65+.35*sin(uT*1.4+aPhase))*uVis;
+  vC=aKind<.5?vec3(.24,1.,.64):(aKind<1.5?vec3(1.,.69,.13):vec3(.36,.78,1.));
+  float s=(aKind<1.5&&aKind>.5?.55:.2)*(1.+.5*uM);gl_PointSize=min(s*uScale/d,60.);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying vec3 vC;varying float vB;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,0.,d);float c=smoothstep(.12,0.,d);
+  gl_FragColor=vec4(vC*(a*.7+c*1.4)*vB,1.);}`
+}));
+topo.add(new THREE.Points(ng,nm));
+/* pacotes nas conexões (nuvem e letras) */
+const paquetes=(lista,n,uK)=>{
+  const A=[],B=[],O=[],S=[],Pp=[];
+  for(let i=0;i<n;i++){const p=lista[Math.floor(rnd()*lista.length)];A.push(p[0].x,p[0].y,p[0].z);B.push(p[1].x,p[1].y,p[1].z);O.push(rnd());S.push(.15+rnd()*.35);Pp.push(0,0,0)}
+  const g=guardar(new THREE.BufferGeometry());
+  g.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3));
+  g.setAttribute('aA',new THREE.Float32BufferAttribute(A,3));g.setAttribute('aB',new THREE.Float32BufferAttribute(B,3));
+  g.setAttribute('aO',new THREE.Float32BufferAttribute(O,1));g.setAttribute('aS',new THREE.Float32BufferAttribute(S,1));
+  const m=guardar(new THREE.ShaderMaterial({
+    uniforms:{...U,uK,uM:UM,uMouse:UMouse,uPush:UPush},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:`attribute vec3 aA;attribute vec3 aB;attribute float aO;attribute float aS;uniform float uScale;${DESL}
+    void main(){vec3 p=desloca(mix(aA,aB,fract(uT*aS+aO)));vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=min(.16*uScale/-mv.z,30.);gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`uniform float uK;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vec3(1.,.82,.4)*a*1.5*uK,1.);}`
   }));
+  topo.add(new THREE.Points(g,m));return m;
+};
+const kmC=paquetes(pares,leve?40:90,{value:1}),kmS=paquetes(paresS,leve?40:90,{value:0});
+/* anéis de acento */
+const anel=(r,cor,op)=>{const g=guardar(new THREE.RingGeometry(r,r+.012,128));const m=guardar(new THREE.MeshBasicMaterial({color:cor,transparent:true,opacity:op,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));return new THREE.Mesh(g,m)};
+const a1=anel(3.1,0xffb020,.5);a1.rotation.x=Math.PI/2.3;topo.add(a1);
+const a2=anel(7.2,0x3dffa3,.22);a2.rotation.x=Math.PI/2.1;a2.rotation.y=.3;topo.add(a2);
+
+/* poeira no ar */
+const DN=leve?250:600,dp=[];for(let i=0;i<DN;i++)dp.push((rnd()-.5)*10,rnd()*3.4,Z0+4-rnd()*comp);
+const dg=guardar(new THREE.BufferGeometry());dg.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));
+dc.add(new THREE.Points(dg,guardar(new THREE.PointsMaterial({color:0x7fd6b0,size:.025,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending}))));
+
+/* ---- câmera por quadros-chave ---- */
+dc.traverse(o=>{if(o.material&&!o.material.isShaderMaterial)o.material.userData.base=o.material.opacity});
+const K=[
+ {u:0,   p:[0,7.6,3],   t:[0,7.6,-19]},
+ {u:.12, p:[0,3.8,14],  t:[0,2.8,-6]},
+ {u:.30, p:[0,1.55,3.6],t:[0,1.5,-9]},
+ {u:.50, p:[0,1.5,-6],  t:[.6,1.55,-16]},
+ {u:.68, p:[0,1.5,-16], t:[-.6,1.7,-26]},
+ {u:.84, p:[0,3.4,-22], t:[0,6.4,-19]},
+ {u:1,   p:[0,9.2,-5],  t:[0,7.4,-19]}
+];
+const lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const P=new THREE.Vector3(),T=new THREE.Vector3();
+function pose(u){
+  let i=0;while(i<K.length-2&&u>K[i+1].u)i++;
+  const a=K[i],b=K[i+1],t=sm(cl((u-a.u)/(b.u-a.u)));
+  for(let k=0;k<3;k++){P.setComponent(k,lerp(a.p[k],b.p[k],t));T.setComponent(k,lerp(a.t[k],b.t[k],t))}
+}
+let alvoU=0,uSuave=0,introT=reduzido?1:0,mx=0,my=0,smx=0,smy=0,ptr=false;
+const barra=$('#barra');
+function lerRolagem(){const m=document.documentElement.scrollHeight-innerHeight;alvoU=m>0?cl(scrollY/m):0;barra.style.transform=`scaleX(${alvoU})`}
+addEventListener('scroll',lerRolagem,{passive:true});lerRolagem();uSuave=alvoU;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;ptr=true},{passive:true});
+const iniciarIntro=()=>{introT=reduzido?1:0.0001};
+if(document.documentElement.classList.contains('pronto'))iniciarIntro();else window.addEventListener('pronto',iniciarIntro);
+
+let mp=0,ang=0,heroDX=0,heroDY=0,hold=0;const rayo=new THREE.Vector3(),alvoRato=new THREE.Vector3();
+function ajustar(){
+  const w=innerWidth,h=innerHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,leve?1.4:2));
+  renderer.setSize(w,h,false);
+  cam.aspect=w/h;cam.fov=w/h<.8?72:55;cam.updateProjectionMatrix();heroDX=w/h>1.1?Math.min(9.5,4.1*(w/h)):0;heroDY=w/h>1.1?0:-8.6;
+  U.uScale.value=(h*renderer.getPixelRatio())/(2*Math.tan(cam.fov*Math.PI/360));
+  pm.uniforms.uScale.value=U.uScale.value;
+}
+ajustar();addEventListener('resize',ajustar);
+
+const lz=$('#lz'),lr=$('#lr'),ll=$('#ll');$('#lt').textContent=String(N).padStart(2,'0');
+let tempo=0,ultimo=performance.now(),acc=0,rodando=true;
+document.addEventListener('visibilitychange',()=>{rodando=!document.hidden;ultimo=performance.now()});
+renderer.setAnimationLoop(agora=>{
+  if(!rodando)return;
+  const dt=Math.min(.05,(agora-ultimo)/1000);ultimo=agora;
+  if(!reduzido)tempo+=dt;
+  U.uT.value=tempo;pm.uniforms.uT.value=tempo;
+  const k=reduzido?1:1-Math.exp(-dt*3.6);uSuave+=(alvoU-uSuave)*k;
+  if(introT>0&&introT<1)introT=Math.min(1,introT+dt/3.2);
+  const ie=1-Math.pow(1-introT,3);
+  pose(uSuave);
+  smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
+  const deriva=reduzido?0:Math.sin(tempo*.18)*.05;
+  const sobe=(1-ie)*(introT>0?1:1);
+  cam.position.set(P.x+smx*(toque?0:.5)+deriva,P.y-smy*(toque?0:.25)+(1-ie)*.8,P.z+(1-ie)*7);
+  cam.lookAt(T.x+smx*.6,T.y-smy*.3,T.z);
+  if(formarSI&&mp>=1){hold+=dt;if(hold>4.5)soltarSI()}else if(!formarSI)hold=0;
+  const hh=1-sm(cl(uSuave/.12));topo.position.set(heroDX*hh,7.6+heroDY*hh,-19);
+  const alvoM=(formarSI&&alvoU<.06)?1:0;
+  mp=alvoM>mp?Math.min(1,mp+dt/2.4):Math.max(0,mp-dt/2.4);
+  if(alvoM)ang+=(Math.round(ang/6.2832)*6.2832-ang)*(1-Math.exp(-dt*3));else ang+=dt*.07;
+  topo.rotation.y=ang;a1.rotation.z=tempo*.25;a2.rotation.z=-tempo*.12;
+  topo.updateMatrixWorld(true);
+  rayo.set(mx*2,-my*2,.5).unproject(cam);rayo.sub(cam.position).normalize();
+  const tz=(topo.position.z-cam.position.z)/(rayo.z||-1);
+  alvoRato.copy(cam.position).addScaledVector(rayo,tz);topo.worldToLocal(alvoRato);
+  UMouse.value.lerp(alvoRato,.2);
+  UPush.value+=(((toque||reduzido||!ptr)?0:1)-UPush.value)*.08;
+  const s2=(a,b,x)=>sm(cl((x-a)/(b-a)));
+  UM.value=mp;
+  const vis=cl(1-s2(.035,.11,uSuave)+s2(.74,.88,uSuave));UVis.value=vis;
+  matLC.uniforms.uOp.value=.28*vis*(1-s2(0,.22,mp));matLS.uniforms.uOp.value=.42*vis*s2(.72,1,mp);
+  kmC.uniforms.uK.value=vis*(1-s2(0,.2,mp));kmS.uniforms.uK.value=vis*s2(.78,1,mp);
+  a1.material.opacity=.5*vis*(1-s2(0,.3,mp));a2.material.opacity=.22*vis*(1-s2(0,.3,mp));
+  const show=s2(.015,.11,uSuave);dc.visible=show>.003;
+  ledMat.uniforms.uShow.value=show;pm.uniforms.uShow.value=show;
+  dc.traverse(o=>{if(o.material&&!o.material.isShaderMaterial&&o.material.userData.base!==undefined)o.material.opacity=o.material.userData.base*show});
+  acc+=dt;if(acc>.12){acc=0;
+    const z=cam.position.z;lz.textContent=z.toFixed(1);
+    lr.textContent=String(cl(Math.round((Z0-z)/PASSO)+1,1,N)).padStart(2,'0');
+    ll.textContent=(1+Math.round(Math.abs(Math.sin(tempo))*2));
+  }
+  renderer.render(scene,cam);
+});
+window.__cena={scene,cam,renderer};
+}}
 </script>
 </body>
 </html>
