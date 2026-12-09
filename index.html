@@ -168,7 +168,7 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
 .grade-comp{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:var(--e-6)}
 .grade-comp .carta:last-child:nth-child(odd){grid-column:1/-1}
 .comp h3{margin:0 0 4px;font-size:var(--t-4)}
-.comp small{display:block;margin-bottom:var(--e-4);font:var(--t-1) var(--fonte-mono);color:var(--ambar)}
+.comp h3{margin-bottom:var(--e-4)}
 .sub-rotulo{display:block;margin:var(--e-5) 0 var(--e-3);font:var(--t-1) var(--fonte-mono);color:var(--texto-3)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{padding:6px 12px;border-radius:var(--raio-p);border:1px solid var(--linha-forte);font-size:var(--t-2);color:var(--texto);background:rgba(255,255,255,.02);transition:border-color var(--rapido),color var(--rapido),transform var(--rapido) var(--curva)}
@@ -276,8 +276,8 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
   <div class="col">
     <div class="estado rv"><i></i>Disponível · Governador Valadares, MG</div>
     <h1 data-palavras>Ricardo <em>Mendes</em> Lima</h1>
-    <p class="sub rv" style="--d:500ms">Tecnologia da Informação: sistemas, dados e suporte.</p>
-    <p class="lead rv" style="--d:650ms">Bacharel em Sistemas de Informação pela Univale, com 222 horas de estágio de TI em uma empresa de terceirização de serviços. No estágio e em projetos, trabalhei com suporte a usuários, sistemas, dados e automação.<span class="so-desk"> Estou aberto a oportunidades na área de TI, em desenvolvimento, suporte, infraestrutura ou dados, e a programas de trainee.</span></p>
+    <p class="sub rv" style="--d:500ms">Transformo planilhas e processos manuais em sistemas que as pessoas usam todos os dias.</p>
+    <p class="lead rv" style="--d:650ms">Bacharel em Sistemas de Informação pela Univale, com 222 horas de estágio de TI. Já entreguei um sistema de gestão que uma loja usa todos os dias e outro que substituiu uma planilha de custos em uma empresa.<span class="so-desk"> Busco minha primeira vaga em TI, em suporte, infraestrutura, desenvolvimento ou dados, ou um programa de trainee.</span></p>
     <div class="acoes rv" style="--d:800ms">
       <a class="btn led" href="#contato" data-mag>Entre em contato</a>
       <a class="btn" href="#projetos" data-mag>Ver projetos</a>
@@ -391,23 +391,23 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
     <h2 data-palavras>Competências <em>técnicas</em></h2>
     <div class="grade-comp">
       <div class="carta comp rv" data-tilt>
-        <h3>Desenvolvimento</h3><small>onde tenho mais prática</small>
+        <h3>Desenvolvimento</h3>
         <div class="chips"><span>JavaScript</span><span>Node.js</span><span>Express</span><span>APIs REST</span><span>Electron</span><span>Git e GitHub</span></div>
       </div>
       <div class="carta comp rv" data-tilt style="--d:100ms">
-        <h3>IA e automação</h3><small>do estágio e de projetos</small>
+        <h3>IA e automação</h3>
         <div class="chips"><span>Agentes de IA</span><span>Bots de WhatsApp</span><span>Automação de planilhas</span></div>
       </div>
       <div class="carta comp rv" data-tilt>
-        <h3>Análise de dados</h3><small>do estágio e da graduação</small>
+        <h3>Análise de dados</h3>
         <div class="chips"><span>Power BI</span><span>SQL</span><span>Auditoria e limpeza de dados</span><span>Dashboards</span><span>Relatórios de divergências</span></div>
       </div>
       <div class="carta comp rv" data-tilt style="--d:100ms">
-        <h3>Bancos de dados e ERP</h3><small>no dia a dia do estágio</small>
+        <h3>Bancos de dados e ERP</h3>
         <div class="chips"><span>SQLite</span><span>MySQL</span><span>Supabase</span><span>Firestore</span><span>GestãoClick</span></div>
       </div>
       <div class="carta comp rv" data-tilt>
-        <h3>Infraestrutura e suporte</h3><small>atendimento e noções básicas</small>
+        <h3>Infraestrutura e suporte</h3>
         <div class="chips"><span>Atendimento a usuários</span><span>IPv4 e máscara</span><span>Gateway</span><span>DHCP</span><span>DNS</span><span>TCP/UDP</span><span>Hardware</span></div>
       </div>
     </div>
@@ -500,7 +500,7 @@ const io=new IntersectionObserver((es)=>{
     io.unobserve(e.target);
   });
 },{threshold:.18,rootMargin:'0px 0px -6% 0px'});
-$$('main .carta li,main .grupo-curso,main .chips span,main .tags span,main .cargo,main .onde,main .proj .topo,main .proj h3,main .proj p,main .repo,main .comp h3,main .comp small,main .duas h3,main .duas p,main .duas time,main .num b,main .num span,main .canal,main .acoes,main .rodape').forEach(el=>el.classList.add('rv'));
+$$('main .carta li,main .grupo-curso,main .chips span,main .tags span,main .cargo,main .onde,main .proj .topo,main .proj h3,main .proj p,main .repo,main .comp h3,main .duas h3,main .duas p,main .duas time,main .num b,main .num span,main .canal,main .acoes,main .rodape').forEach(el=>el.classList.add('rv'));
 const cont=new Map();
 $$('main .rv').forEach(el=>{if(el.style.getPropertyValue('--d'))return;const k=cont.get(el.parentNode)||0;cont.set(el.parentNode,k+1);el.style.setProperty('--d',Math.min(k*70,420)+'ms')});
 $$('.rv,[data-palavras]').forEach(el=>io.observe(el));
