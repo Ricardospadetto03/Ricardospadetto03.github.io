@@ -313,6 +313,14 @@ h1 em,h2 em{font-style:normal;color:var(--led)}
   .painel .op{flex:1 1 auto;justify-content:center}.lido div{grid-template-columns:82px minmax(0,1fr);padding:10px 12px}
   .zap,#contato .acoes .btn{width:100%}.zap{flex-wrap:wrap;gap:4px 10px;padding:10px 16px}.meio{padding:10px 14px;gap:12px}.meio .op{flex:none;padding:0 14px}
 }
+@media (max-height:500px) and (orientation:landscape) and (hover:none){
+  .nav{padding-top:6px!important;padding-bottom:6px!important}.nav .btn,.nav .marca{min-height:40px}
+  .barra-m{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(6px + env(safe-area-inset-bottom))!important;padding:4px!important;grid-template-columns:repeat(4,76px)!important}.barra-m a{padding:4px 0 3px!important;font-size:.68rem!important;gap:0!important}.barra-m svg{width:18px!important;height:18px!important}
+  .rede-dica{left:auto!important;right:calc(28px + env(safe-area-inset-right))!important;top:auto!important;bottom:84px;transform:none!important}#inicio .col{max-width:58%}
+  .trilho{display:none!important}
+  .palco .objeto{height:86svh}
+  .palco,.larga,.nav{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}
+}
 button.btn{font-family:inherit;cursor:pointer}
 .sobre-ia{border-color:var(--linha-forte)}
 @media (min-width:901px) and (min-height:740px){.palco{min-height:175vh;align-items:flex-start}.palco .dentro{position:sticky;top:0;height:100vh}}
@@ -783,7 +791,7 @@ $$('details.cursos').forEach(d=>{if(innerWidth<=900)d.open=false;d.addEventListe
 let THREE;
 try{THREE=await import('three')}catch(e){document.documentElement.classList.add('sem-webgl')}
 if(THREE){
-const canvas=$('#stage');
+const canvas=$('#stage');let ALT=innerHeight,NAV=64;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('sem-webgl')}
 if(renderer){
@@ -1305,7 +1313,7 @@ const estacoes=(()=>{
   });
   let desvio=0;const ray=new THREE.Vector3(),mola=t=>t<=0?0:t>=1?1:1+Math.pow(2,-9*t)*Math.sin((t*9-.75)*2.09)*-1;
   function passo(dt){
-    const w=innerWidth,h=innerHeight,larg=w>900,ar=w/h;let ativo=null;
+    const w=innerWidth,h=ALT,larg=w>900,ar=w/h;let ativo=null;
     lista.forEach(e=>{const o=e.o,dist=cam.position.z-ESTZ[e.i],vis=cl((44-dist)/20)*cl((dist-1)/5);
       e.G.visible=vis>.004;if(!e.G.visible){e.m=e.q=e.run=0;e.rodou=false;return}
       if(!ativo||Math.abs(dist-13)<Math.abs(cam.position.z-ESTZ[ativo.i]-13))ativo=e;
@@ -1324,7 +1332,7 @@ const estacoes=(()=>{
       if(o.radar)o.radar.material.uniforms.uA.value=vis*cl(e.run-.9)*e.q;
       const mh=Math.tan(cam.fov*Math.PI/360)*12.75,[mw,ma]=MEIA[e.i];e.G.position.x=0;
       if(larg){const f=e.ficha.getBoundingClientRect(),a=e.lado<0?20:f.right+28,b=e.lado<0?f.left-28:w-(w>1150?64:30),lv=Math.max(120,b-a);e.livre=(a+b)/2/w-.5;const kx=Math.round(a)+'|'+Math.round(lv);if(kx!==e.kx){e.kx=kx;const bt=$('.objeto',e.sec),p0=bt.offsetParent.getBoundingClientRect().left;bt.style.left=a-p0+'px';bt.style.right='auto';bt.style.width=lv+'px'}e.G.position.y=7.72;e.G.scale.setScalar(Math.min(mh*ar*(lv/w)/mw,mh*.8/ma))}
-      else{if(e.kx){e.kx='';$('.objeto',e.sec).removeAttribute('style')}const cy=r.top+h*.27;e.G.position.y=7.6+(1-2*cy/h)*mh;e.G.scale.setScalar(Math.min(mh*ar*.9/mw,mh*.385/ma))}
+      else{if(e.kx){e.kx='';$('.objeto',e.sec).removeAttribute('style')}const ho=(e.bt||=$('.objeto',e.sec)).offsetHeight,cy=r.top+(NAV+ho)/2,mt=Math.max(40,ho-NAV-14)/h;e.G.position.y=7.6+(1-2*cy/h)*mh;e.G.scale.setScalar(Math.min(mh*ar*.9/mw,mh*mt/ma*.97))}
       o.com.uBase.value=e.G.position.y;o.com.uEsc.value=e.G.scale.x;
       e.giro+=e.vel;e.vel*=.93;e.giro*=1-dt*.12;
       const bal=reduzido?0:Math.sin(tempo*.45+e.i)*[.26,.22,.09,.6,.2,.1,.12,.16][e.i];
@@ -1395,8 +1403,12 @@ const iniciarIntro=()=>{introT=reduzido?1:0.0001};
 if(document.documentElement.classList.contains('pronto'))iniciarIntro();else window.addEventListener('pronto',iniciarIntro);
 
 let mp=0,ang=0,heroDX=0,heroDY=0,hold=0;const rayo=new THREE.Vector3(),alvoRato=new THREE.Vector3();
+/* no celular o palco usa a altura da tela sem as barras do navegador, para não piscar quando elas somem ou voltam */
+const sonda=document.createElement('div');sonda.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';document.body.append(sonda);
+let LARG=0;
 function ajustar(){
-  const w=innerWidth,h=innerHeight;
+  const w=innerWidth,cel=matchMedia('(hover:none)').matches,h=cel?Math.max(innerHeight,sonda.offsetHeight,w===LARG?ALT:0):innerHeight;NAV=$('.nav').offsetHeight;if(w===LARG&&h===ALT)return;LARG=w;ALT=h;canvas.style.height=h+'px';
+  
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,leve?1.6:2));
   renderer.setSize(w,h,false);
   cam.aspect=w/h;cam.fov=w/h<.8?72:55;cam.updateProjectionMatrix();heroDX=w/h>1.1?Math.min(10.5,5.1*(w/h)):0;heroDY=w/h>1.1?0:-8.6;
